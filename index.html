@@ -1,0 +1,1529 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdPilot V3.0 RC · 广告运营工作台</title>
+<style>
+:root{font:15px/1.55 system-ui,sans-serif;color:#182e4d;background:#edf3fa;--blue:#2056c1;--line:#d8e4f3;--muted:#4e6380;--nav:#132a49}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{background:var(--nav);color:white}header>div,main{width:min(100%,1280px);margin:auto;padding:16px 22px}.bar,.actions,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.bar{justify-content:space-between}header strong{font-size:24px}header small{color:#c9dbfa;margin-left:10px}h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(24px,4vw,37px);line-height:1.17}h2{font-size:19px}h3{font-size:16px}.card,.hero{padding:17px;margin:13px 0;border:1px solid var(--line);border-radius:14px;background:#fff}.hero{background:#f8fbff;padding:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.grid>.card{margin:0}.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}.muted,small{color:var(--muted)}.metric{display:block;font-size:25px;font-weight:760}.pill{display:inline-block;padding:3px 9px;border-radius:18px;color:#224883;background:#e7efff}.ok{color:#235b44;background:#e8f7ef;border-color:#bbe3cc}.warn{color:#694609;background:#fff2da;border-color:#ebce9c}.fail{color:#7d2531;background:#fcebee;border-color:#ebc5cd}.formula,pre{background:#edf3ff;border-radius:8px;padding:9px 11px;overflow-wrap:anywhere}pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;margin:8px 0}button,.action{display:inline-flex;align-items:center;justify-content:center;min-height:41px;cursor:pointer;border:1px solid #c0cee3;border-radius:8px;padding:7px 12px;background:#fff;color:#213a5e;text-decoration:none;font:inherit;font-weight:650}.primary{background:var(--blue);border-color:var(--blue);color:#fff}header nav button[aria-current="page"]{color:white;background:#355586;border-color:#6689b9}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #5e90f0;outline-offset:2px}label.field{display:grid;gap:5px;align-content:start}input,select,textarea{max-width:100%;min-width:0;font:inherit;background:white;color:#162c4e;padding:7px 8px;border:1px solid #b7c8df;border-radius:8px}textarea{width:100%;min-height:75px}summary,a{color:#224fae}summary{cursor:pointer;font-weight:650}details{margin:8px 0}.table{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:8px;border-bottom:1px solid #e1ebf6;vertical-align:top}th{white-space:nowrap}td{min-width:85px}.row{padding:9px 0;border-top:1px solid #e3ecf6}#notice:empty{display:none}#toolbar{border-bottom:1px solid #d6e2f2;padding-bottom:11px}.focus,section:target{outline:2px solid #6691ef;scroll-margin:10px}@media(max-width:720px){header>div,main{padding:12px}.card,.hero{padding:13px}.two{grid-template-columns:1fr}header nav button{padding:6px 9px;min-height:39px}td{min-width:72px}}@media(max-width:390px){header>div,main{padding:10px}}
+header nav button{margin:2px 2px 2px 0}.case-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats .card{padding:12px}@media(max-width:900px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.case-grid{grid-template-columns:1fr}.stats .card{padding:8px}.stats small{font-size:11px}.stats .metric{font-size:20px}}
+</style></head><body>
+<header><div class="bar"><div><strong>AdPilot</strong><small>V3.0 RC · 广告运营工作台</small></div>
+<nav id="static-nav"><a class="action" href="#overview">工作台</a><a class="action" href="#path">运营闭环</a><a class="action" href="#cases">六个案例</a></nav>
+<nav id="app-nav" hidden></nav></div></header>
+<main>
+<div id="static">
+<section class="hero bar" id="overview"><div><h1>广告运营工作台</h1><p class="muted">巨量营销与聚光种草 · V1.0 样例系统</p></div><a class="action primary" href="#task-preview">新建任务</a></section>
+<section class="card" id="task-preview"><h2>新建任务</h2><p>填写名称、目标和起止日期可保存草稿，绑定投放对象并填写量化目标后启动任务。</p></section>
+<section class="card" id="path"><h2>主案例 · 聚光 CPC 超标</h2><p class="formula">12 月 7 日：¥600 ÷ 125 = ¥4.80；12 月 8 日：¥660 ÷ 125 = ¥5.28。</p><p>导入报表 → 连续两天告警 → 建议降预算 → 预算校验 → 主管审批 → 模拟执行 → 复盘。</p><details open><summary>展开预算审核</summary><p>任务日预算 ¥1,100 − ¥500 + ¥400 = ¥1,000，低于 ¥1,200 上限。</p></details></section>
+<section class="card" id="cases"><h2>六个验收案例</h2><div class="grid"><div>1. 聚光 CPC 超标与降预算</div><div>2. 素材审核与模拟发布</div><div>3. 报表冲突与转化缺失</div><div>4. 实验保护条件触发</div><div>5. 超预算拦截与退回</div><div>6. 暂停、恢复与版本校验</div></div></section>
+<p class="muted">此处可浏览样例。支持 JavaScript 的浏览器可实际导入、操作和审批。</p></div>
+<div id="app" hidden><div id="toolbar" class="bar"><div class="actions"><label>体验角色 <select id="role"><option value="operator">广告投手</option><option value="manager">运营主管</option></select></label><label>验收案例 <select id="case-select"></select></label></div><span class="pill">共享样例数据 · 模拟执行</span></div><div id="notice" role="status"></div><div id="view"></div></div>
+</main><script>
+'use strict';
+const cases=[
+ ['main','聚光 CPC 超标 → 降预算 → 复盘','data','从样例导入开始，完成告警、建议、审批、回查和复盘。'],
+ ['assets','聚光素材审核与模拟发布','ads','审核素材后再提交聚光草稿，主管批准并模拟发布。'],
+ ['import','报表冲突与转化缺失','data','在已有报表上测试重复、冲突、零转化和缺失。'],
+ ['experiment','实验保护条件触发','experiments','加载保护条件触发的复盘样例，核对计算与结论。'],
+ ['blocked','超预算拦截与主管退回','approval','查看超限 ¥100 的申请，修订后体验退回与重审。'],
+ ['version','巨量暂停、恢复与版本校验','ads','体验暂停、恢复和改版重审，然后到评估查看失败节点。']
+];
+const nav=[['home','工作台'],['tasks','增长任务'],['ads','广告管理'],['data','数据与盯盘'],['approval','审批中心'],['agents','Agent 工作台'],['connections','广告账户连接'],['settings','系统管理']];
+const stateNames={draft:'草稿',active:'投放中',paused:'已暂停',pending:'待审批',approved:'已批准',blocked:'硬拦截',returned:'已退回',stale:'需重新审批',done:'已执行',review:'待审核',passed:'审核通过',withdrawn:'已撤回',unknown:'待核对'};
+const actionNames={budget:'调预算',pause:'暂停',resume:'恢复',publish:'模拟发布'};
+const platformNames={red:'小红书聚光',douyin:'抖音巨量营销'};
+const objects={red:{name:'户外装备种草',platform:'red',level:'计划',account:'聚光样例账户'},douyin:{name:'冬季户外营销',platform:'douyin',level:'项目',account:'巨量样例账户'}};
+const standard={task:'task-main',currency:'CNY',timezone:'Asia/Shanghai'};
+const sampleReports=[
+ {...standard,date:'2026-12-07',platform:'red',account:objects.red.account,object:objects.red.name,event:'订单',attribution:'7日点击',spend:600,impressions:28000,clicks:125,conversions:10,revenue:1800,link:'red-outdoor'},
+ {...standard,date:'2026-12-08',platform:'red',account:objects.red.account,object:objects.red.name,event:'订单',attribution:'7日点击',spend:660,impressions:30000,clicks:125,conversions:5,revenue:720,link:'red-outdoor'},
+ {...standard,date:'2026-12-07',platform:'douyin',account:objects.douyin.account,object:objects.douyin.name,event:'线索',attribution:'1日点击',spend:380,impressions:21000,clicks:100,conversions:0,revenue:null,link:'douyin-outdoor'},
+ {...standard,date:'2026-12-08',platform:'douyin',account:objects.douyin.account,object:objects.douyin.name,event:'线索',attribution:'1日点击',spend:380,impressions:20000,clicks:100,conversions:null,revenue:null,link:'douyin-outdoor'}
+];
+const knowledge=[
+ ['report','聚光种草日报','业务资料','12 月 7–8 日样例报表，保留日期、分子和分母。'],
+ ['limit','任务预算与审批','平台与任务规则','以任务当前占用校验日预算。每张变更单审批绑定当时版本，前值漂移必须重审。'],
+ ['skill','异常诊断与验证','Skills','记录事实、原因假设、建议、观察周期以及保护指标。']
+];
+const agents=[['supervisor','主控 Agent','读取目标与范围'],['analytics','分析 Agent','读取日报与核算指标'],['strategy','策略 Agent','形成可验证建议'],['audience','受众 Agent','核对定向范围'],['budget','预算 Agent','预算试算与超限检查'],['human','人工审核','生成待审申请与版本校验']];
+const casesEval=[['normal','正常降预算','analytics','次日 CPC','¥5.28','¥5.20'],['over','超预算拦截','budget','超额后处理','拦截','仍提交审核'],['missing','转化缺失','analytics','缺失转化','未提供','零转化'],['revision','审批后改值','human','审批所绑定版本','v2 须重审','沿用 v1 审批']];
+const storageKey='adpilot-v2-step14';
+const mediaURLs=new Map();
+const clone=v=>JSON.parse(JSON.stringify(v));
+function stateFor(key){
+ return {key,count:0,role:'operator',strict:true,persona:'distinct',tasks:[{id:'task-main',name:'户外装备种草增长',goal:'降低聚光种草点击成本',from:'2026-12-01',to:'2026-12-14',target:4,cap:1200,total:12000,objects:['red','douyin'],state:'active',review:''}],
+ objects:{red:{...objects.red,task:'task-main',state:'active',budget:500},douyin:{...objects.douyin,task:'task-main',state:'active',budget:600},'draft-demo':{name:'冬季装备笔记',platform:'red',level:'计划',account:objects.red.account,task:'task-main',state:'draft',budget:50,targeting:'户外装备兴趣',from:'2026-12-10',to:'2026-12-14',asset:'note',goal:'产品种草'}},
+ assets:[{id:'note',name:'冬季装备笔记',platform:'red',type:'笔记引用',source:'样例笔记 · 冬季装备',copy:'按保暖、负重和防风整理装备。',state:'review',version:1}],
+ reports:['main','experiment'].includes(key)?[]:clone(sampleReports),business:[],imports:[],rules:[{id:'cpc',target:'red',metric:'cpc',limit:4,days:2,min:100},{id:'cpa',target:'red',metric:'cpa',limit:55,days:2,min:5}],
+ orders:[],runs:[],experiments:[],connections:{red:'样例账户',douyin:'样例账户'}}
+}
+let state=stateFor('main');
+try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved?.objects&&saved?.rules&&Array.isArray(saved.tasks)&&Array.isArray(saved.orders))state=saved}catch{}
+let page='home',selected='',focus='',upload=null,pendingImport=null,importType='report',evalKey='over',evalVersion='v1.0',dataPlatform='',dataStart='',dataEnd='',rulePreview=null;
+const view=document.getElementById('view'),notice=document.getElementById('notice'),caseSelect=document.getElementById('case-select'),roleSelect=document.getElementById('role');
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'¥'+Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:2});
+const cents=n=>Math.round(n*100),text=(v)=>v==null?'未提供':esc(v);
+const role=()=>state.role==='manager';
+const person=()=>role()&&state.persona==='distinct'?'周主管':'林投手';
+const increment=prefix=>prefix+'-'+String(++state.count).padStart(3,'0');
+const status=(v)=>stateNames[v]||v;
+const opt=(v,name,s)=>'<option value="'+esc(v)+'"'+(v===s?' selected':'')+'>'+esc(name)+'</option>';
+const badge=(v,style='')=>'<span class="pill '+style+'">'+esc(v)+'</span>';
+const btn=(label,a,i='',primary=false)=>'<button type="button" data-action="'+a+'" data-id="'+esc(i)+'"'+(primary?' class="primary"':'')+'>'+label+'</button>';
+const hero=(title,subtitle,actions='')=>'<section class="hero bar"><div><h1>'+esc(title)+'</h1><p class="muted">'+esc(subtitle)+'</p></div><div class="actions">'+actions+'</div></section>';
+const section=(title,body,id='')=>'<section class="card"'+(id?' id="'+id+'"':'')+'><h2>'+title+'</h2>'+body+'</section>';
+const details=(title,body,open=false)=>'<details'+(open?' open':'')+'><summary>'+title+'</summary>'+body+'</details>';
+const table=(heads,rows)=>'<div class="table"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const field=(label,name,v='',type='text',attrs='')=>'<label class="field">'+label+'<input name="'+name+'" type="'+type+'" value="'+esc(v)+'" '+attrs+'></label>';
+const selectField=(label,name,list,v)=>'<label class="field">'+label+'<select name="'+name+'">'+list.map(([k,t])=>opt(k,t,v)).join('')+'</select></label>';
+const atom=(label,v)=>'<div><small>'+label+'</small><p>'+v+'</p></div>';
+const taskBy=k=>state.tasks.find(t=>t.id===k),assetBy=k=>state.assets.find(a=>a.id===k),orderBy=k=>state.orders.find(o=>o.id===k),runBy=k=>state.runs.find(o=>o.id===k),expBy=k=>state.experiments.find(x=>x.id===k);
+const current=o=>o.versions.slice(-1)[0];
+const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}};
+const time=()=>new Date().toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
+function tell(v,kind='ok'){notice.className='card '+kind;notice.textContent=v}
+function go(next,id='',where=''){page=next;selected=id;focus=where;notice.textContent='';render();if(where)$(where)?.scrollIntoView();else window.scrollTo(0,0);if(next==='data')refreshSync();else ++reportSync.watch}
+function loadCase(key){
+ if(!cases.some(c=>c[0]===key))return;
+ for(const url of mediaURLs.values())URL.revokeObjectURL(url);mediaURLs.clear();
+ state=stateFor(key);upload=null;pendingImport=null;dataPlatform='';dataStart='';dataEnd='';rulePreview=null;
+ if(key==='blocked')submitOrder('red','budget',700,'扩量预算申请',null,'',false);
+ save();go(cases.find(c=>c[0]===key)[2])
+}
+function taskOptions(){return state.tasks.map(t=>[t.id,t.name])}
+function entryList(target){return Object.entries(state.objects).filter(([k,o])=>!target||o.task===target).map(([k,o])=>[k,platformNames[o.platform]+' · '+o.name])}
+function overview(){
+ const alerts=detect().filter(x=>x.trigger),pending=state.orders.filter(o=>current(o).state==='pending');
+ const lead=role()?section('待我审批',pending.length?pending.map(orderLink).join(''):'<p>暂无待审批事项。</p>'):section('待我处理',alerts.length?alerts.map(alertRow).join(''):'<p>暂无告警。可导入样例报表开始验收。</p>');
+ return hero('广告运营工作台','巨量营销与聚光种草 · 共享任务、报表、审批和回执',btn('新建任务','task-new','',true)+btn('导入报表','data'))+lead+
+ '<div class="grid stats"><div class="card"><small>进行中任务</small><strong class="metric">'+state.tasks.filter(t=>t.state==='active').length+'</strong></div><div class="card"><small>已导入广告日报</small><strong class="metric">'+state.reports.length+'</strong></div><div class="card"><small>待审变更</small><strong class="metric">'+pending.length+'</strong></div></div>'+
+ section('验收流程','<p>报表导入 → 告警与 Agent 建议 → 预算校验 → 审批 → 模拟执行 → 复盘。</p><div class="grid case-grid">'+cases.map(([k,t,p,d],i)=>'<article class="card"><h3>'+esc(t)+'</h3><p class="muted">'+esc(d)+'</p>'+btn('进入案例 '+(i+1),'case',k)+'</article>').join('')+'</div>')
+}
+function taskList(){
+ return hero('增长任务','任务目标、投放对象和复盘',btn('新建任务','task-new','',true))+
+ section('任务列表',table(['名称','目标','起止日期','状态','操作'],state.tasks.map(t=>[esc(t.name),esc(t.goal),esc(t.from+' 至 '+t.to),badge(t.state==='active'?'进行中':'草稿'),btn('查看任务','task',t.id)])))
+}
+function taskEdit(t={}){
+ return hero(t.id?'编辑任务':'新建任务','保存草稿填写目标和周期，启动前关联对象并设置量化目标。',btn('返回增长任务','tasks'))+
+ '<form class="card" data-form="task" data-id="'+esc(t.id)+'"><div class="grid">'+field('任务名称','name',t.name,'text','required maxlength="80"')+field('业务目标','goal',t.goal,'text','required maxlength="120"')+field('开始日期','from',t.from,'date','required')+field('结束日期','to',t.to,'date','required')+field('目标 CPC（元）','target',t.target,'number','min=".01" step=".01"')+field('任务日预算上限（元）','cap',t.cap,'number','min=".01" step=".01"')+field('任务总预算（元）','total',t.total,'number','min=".01" step=".01"')+'</div><p>关联投放对象</p>'+entryList().map(([k,n])=>'<label class="actions"><input type="checkbox" name="objects" value="'+k+'" '+(t.objects?.includes(k)?'checked':'')+'> '+esc(n)+'</label>').join('')+'<p class="actions"><button value="draft">保存'+(t.state==='active'?'修改':'草稿')+'</button><button class="primary" value="start">保存并启动</button></p></form>'
+}
+function storeTask(f,intent){
+ const x=new FormData(f),old=taskBy(f.dataset.id),get=k=>String(x.get(k)||'').trim();
+ const t={id:old?.id||increment('task'),name:get('name'),goal:get('goal'),from:get('from'),to:get('to'),target:Number(get('target')),cap:Number(get('cap'))||null,total:Number(get('total'))||null,objects:x.getAll('objects').filter(k=>state.objects[k]),review:old?.review||'',state:intent==='start'||old?.state==='active'?'active':'draft'};
+ if(!t.name||!t.goal||!validDate(t.from)||!validDate(t.to)||t.to<t.from)return tell('请补齐任务字段，且结束日期不早于开始日期。','warn');
+ if(t.state==='active'&&(!t.objects.length||!(t.target>0)))return tell('启动前须关联投放对象并填写目标 CPC。','warn');
+ if(t.objects.some(k=>state.objects[k].task&&state.objects[k].task!==t.id&&taskBy(state.objects[k].task)?.state==='active'))return tell('对象已关联其他在途任务。可先解除绑定，或在广告管理创建投放草稿。','warn');
+ if(old)Object.assign(old,t);else state.tasks.push(t);
+ for(const [key,o] of Object.entries(state.objects)){if(t.objects.includes(key))o.task=t.id;else if(o.task===t.id)o.task=''}
+ save();go('task',t.id);tell(t.state==='draft'?'草稿已保存。':'任务已保存并启动。')
+}
+function taskView(t){
+ const alerts=detect().filter(a=>a.trigger&&state.objects[a.rule.target]?.task===t.id),orders=state.orders.filter(o=>current(o).task===t.id);
+ return hero(t.name,t.goal,btn('编辑任务','task-edit',t.id)+btn('导入报表','data','',true))+
+ section('目标与投放对象','<div class="grid">'+atom('目标 CPC',t.target?money(t.target):'—')+atom('任务日预算上限',t.cap?money(t.cap):'—')+atom('任务总预算',t.total?money(t.total):'—')+'</div>'+entryList(t.id).map(([k,n])=>'<div class="row bar"><span>'+esc(n)+'</span>'+btn('查看投放','ad',k)+'</div>').join(''))+
+ section('关联异常与审批',alerts.map(alertRow).join('')+orders.map(orderLink).join('')+(!alerts.length&&!orders.length?'<p>暂无告警或变更单。</p>':''))+
+ section('任务复盘','<form data-form="task-review" data-id="'+esc(t.id)+'"><label class="field">观察结果与后续动作<textarea required name="note">'+esc(t.review)+'</textarea></label><button class="primary">保存复盘</button></form>')
+}
+function ads(){
+ return hero('广告管理','巨量项目、聚光计划和素材审核',btn('新建投放草稿','ad-new','',true)+btn('素材中心','assets'))+
+ section('投放列表',table(['投放对象','平台 / 层级','日预算','状态','操作'],Object.entries(state.objects).map(([k,o])=>[esc(o.name),esc(platformNames[o.platform]+' / '+o.level),money(o.budget),badge(status(o.state)),btn('查看详情','ad',k)])))
+}
+function adEdit(k){
+ const o=state.objects[k]||{platform:'red',goal:'产品种草'};
+ return hero(k?'编辑投放草稿':'新建投放草稿','草稿可选待审核素材，提交发布时检查素材状态。',btn('返回广告管理','ads'))+
+ '<form class="card" data-form="ad" data-id="'+esc(k)+'"><div class="grid">'+selectField('平台','platform',[['red','小红书聚光'],['douyin','抖音巨量营销']],o.platform)+field('账户','account',o.account||objects[o.platform].account,'text','readonly')+selectField('增长任务','task',taskOptions(),o.task)+field('投放名称','name',o.name,'text','required maxlength="80"')+field('推广目标','goal',o.goal,'text','required maxlength="80"')+field('日预算（元）','budget',o.budget,'number','min=".01" step=".01"')+field('开始日期','from',o.from,'date')+field('结束日期','to',o.to,'date')+field('定向','targeting',o.targeting)+selectField('素材','asset',[['','请选择'],...state.assets.map(a=>[a.id,a.name+' · '+status(a.state)])],o.asset)+'</div><p class="actions"><button class="primary">保存投放草稿</button></p></form>'
+}
+function saveAd(f){
+ const old=state.objects[f.dataset.id],d=new FormData(f),value=k=>String(d.get(k)||'').trim(),key=f.dataset.id||increment('ad'),platform=value('platform');
+ if(role()||(old&&old.state!=='draft'))return;
+ if(!objects[platform]||!value('name')||!value('goal')||!taskBy(value('task'))||value('to')&&value('from')&&value('to')<value('from'))return tell('请填写平台、投放名称、目标与关联任务，并核对日期。','warn');
+ state.objects[key]={platform,account:objects[platform].account,level:objects[platform].level,name:value('name'),task:value('task'),goal:value('goal'),budget:Number(value('budget'))||0,from:value('from'),to:value('to'),targeting:value('targeting'),asset:value('asset'),state:'draft'};
+ const t=taskBy(value('task'));if(!t.objects.includes(key))t.objects.push(key);
+ if(old?.task&&old.task!==t.id){const prior=taskBy(old.task);if(prior)prior.objects=prior.objects.filter(k=>k!==key)}
+ save();go('ad',key);tell('投放草稿已保存。')
+}
+function adView(k){
+ const o=state.objects[k],m=assetBy(o.asset),orders=state.orders.filter(a=>current(a).target===k);
+ const blocking=orders.some(a=>['pending','approved','unknown'].includes(current(a).state));
+ return hero(o.name,platformNames[o.platform]+' · '+o.account,btn('返回广告管理','ads'))+
+ section('投放详情','<div class="grid">'+atom('当前日预算',money(o.budget))+atom('状态',badge(status(o.state)))+atom('关联任务',o.task?btn('查看增长任务','task',o.task):'—')+atom('素材',m?btn('查看素材','asset',m.id):'—')+'</div>'+
+ details('投放结构','<p>'+esc(o.level)+' · '+esc(o.name)+' → 定向 '+esc(o.targeting||'当前账户定向')+' → 创意 '+esc(m?.name||'样例创意')+'</p>'))+
+ section('变更与执行',(!role()?o.state==='draft'&&!blocking?btn('编辑草稿','ad-edit',k)+btn('提交模拟发布','publish',k,true):['active','paused'].includes(o.state)&&!blocking?
+ '<form data-form="order" data-id="'+esc(k)+'"><div class="grid">'+selectField('操作','action',[['budget','调预算'],[o.state==='active'?'pause':'resume',o.state==='active'?'暂停':'恢复']],'budget')+field('目标日预算','amount',o.budget,'number','min=".01" step=".01"')+field('申请依据','reason','样例运营变更','text','required')+'</div><button class="primary">提交变更</button></form>':'':'')+
+ orders.map(orderLink).join('')+(!orders.length?'<p>暂无变更记录。</p>':''))
+}
+function assetList(){
+ return hero('素材中心','素材、版本与审核记录',(!role()?btn('添加素材','asset-new','',true):'')+btn('返回广告管理','ads'))+
+ section('素材列表',table(['名称','平台','类型','版本','状态','操作'],state.assets.map(a=>[esc(a.name),platformNames[a.platform],esc(a.type),'v'+a.version,badge(status(a.state)),btn('查看素材','asset',a.id)])))
+}
+function assetEdit(a={}){
+ return hero(a.id?'编辑素材':'添加素材','修改文件、引用或文案后重新审核',btn('返回素材中心','assets'))+
+ '<form class="card" data-form="asset" data-id="'+esc(a.id)+'"><div class="grid">'+field('名称','name',a.name,'text','required')+selectField('适用平台','platform',Object.entries(platformNames),a.platform)+selectField('类型','type',[['笔记引用','笔记引用'],['图片','图片'],['视频','视频']],a.type)+field('来源或链接','source',a.source)+'<label class="field">本地预览文件<input type="file" name="file" accept="image/*,video/*"><small>仅在本次打开期间预览。</small></label></div><label class="field">广告文案<textarea name="copy">'+esc(a.copy)+'</textarea></label><button class="primary">保存并提交审核</button></form>'
+}
+function assetView(a){
+ const url=mediaURLs.get(a.id),preview=url?(a.type==='视频'?'<video controls style="max-width:100%;max-height:320px" src="'+esc(url)+'"></video>':a.type==='图片'?'<img alt="'+esc(a.name)+'" style="max-width:100%;max-height:320px" src="'+esc(url)+'">':''):'';
+ return hero(a.name,platformNames[a.platform]+' · '+a.type+' · v'+a.version,(!role()?btn('编辑素材','asset-edit',a.id):'')+btn('返回素材中心','assets'))+
+ section('素材详情',badge(status(a.state))+preview+'<p>'+esc(a.source)+'</p><p>'+esc(a.copy)+'</p>'+(a.note?'<p>审核意见：'+esc(a.note)+'</p>':''))+
+ (role()&&a.state==='review'?section('素材审核','<form data-form="asset-review" data-id="'+esc(a.id)+'">'+field('审核意见','note','','text','maxlength="200"')+'<div class="actions"><button value="return">退回</button><button value="approve" class="primary">审核通过</button></div></form>'):'')
+}
+function storeAsset(f){
+ if(role())return;
+ const d=new FormData(f),get=k=>String(d.get(k)||'').trim(),old=assetBy(f.dataset.id),a={id:old?.id||increment('asset'),name:get('name'),platform:get('platform'),type:get('type'),source:get('source'),copy:get('copy')};
+ const file=d.get('file'),hasFile=!!file?.size;
+ if(hasFile&&(!['图片','视频'].includes(a.type)||!file.type.startsWith(a.type==='图片'?'image/':'video/')))return tell('素材类型须匹配本地文件。','warn');
+ if(hasFile&&!a.source)a.source=file.name;
+ if(!a.name||!a.source||!objects[a.platform]||!['笔记引用','图片','视频'].includes(a.type))return tell('请填写素材名称、来源和平台。','warn');
+ const changed=!!old&&(hasFile||['platform','type','source','copy'].some(k=>a[k]!==old[k]));
+ if((hasFile||changed&&a.type!==old.type)&&mediaURLs.has(a.id)){URL.revokeObjectURL(mediaURLs.get(a.id));mediaURLs.delete(a.id)}
+ if(hasFile)mediaURLs.set(a.id,URL.createObjectURL(file));
+ if(old)Object.assign(old,a,{version:old.version+(changed?1:0),state:changed||old.state==='returned'?'review':old.state,note:changed?'':old.note});
+ else state.assets.push({...a,version:1,state:'review',note:''});
+ save();go('asset',a.id);tell('素材信息已保存。')
+}
+function assetDecision(f,intent){
+ const a=assetBy(f.dataset.id),note=String(new FormData(f).get('note')||'').trim();
+ if(!role()||a?.state!=='review')return;
+ if(intent==='return'&&!note)return tell('退回须填写原因。','warn');
+ a.state=intent==='return'?'returned':'passed';a.note=note;save();render();tell(intent==='return'?'素材已退回。':'素材审核通过。')
+}
+const fields={
+report:{date:'日期',platform:'平台',account:'账户',object:'投放对象',task:'增长任务',currency:'币种',timezone:'时区',event:'转化事件',attribution:'归因口径',spend:'花费',impressions:'曝光',clicks:'点击',conversions:'转化数',revenue:'平台归因收入',link:'关联标识'},
+business:{date:'日期',kind:'记录类型',record:'记录 ID',link:'关联标识',currency:'币种',status:'状态',amount:'订单金额',refund:'退款金额'}
+};
+const required={report:['date','platform','account','object','currency','timezone','event','attribution','spend','impressions','clicks'],business:['date','kind','record','status']};
+function parseCSV(raw){
+ const text=raw.replace(/^\uFEFF/,''),rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}
+  else if(c==='"'&&!field)quoted=true;
+  else if(c===','){row.push(field);field=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);rows.push(row);row=[];field=''}
+  else field+=c
+ }
+ if(quoted)throw Error('CSV 引号未闭合。');
+ if(field||row.length){row.push(field);rows.push(row)}
+ return rows
+}
+async function zipEntries(buffer){
+ const view=new DataView(buffer),bytes=new Uint8Array(buffer),dec=new TextDecoder();
+ let end=bytes.length-22;
+ while(end>=Math.max(0,bytes.length-65557)&&view.getUint32(end,true)!==0x06054b50)end--;
+ if(end<0||end<bytes.length-65557)throw Error('无法识别 XLSX 文件。');
+ const count=view.getUint16(end+10,true),entries=new Map();let offset=view.getUint32(end+16,true);
+ for(let i=0;i<count;i++){
+  if(view.getUint32(offset,true)!==0x02014b50)throw Error('XLSX 文件目录损坏。');
+  const length=view.getUint16(offset+28,true),extra=view.getUint16(offset+30,true),comment=view.getUint16(offset+32,true),name=dec.decode(bytes.subarray(offset+46,offset+46+length));
+  entries.set(name,{method:view.getUint16(offset+10,true),size:view.getUint32(offset+20,true),expanded:view.getUint32(offset+24,true),location:view.getUint32(offset+42,true)});offset+=46+length+extra+comment
+ }
+ return async name=>{
+  const e=entries.get(name);if(!e)return '';
+  if(e.expanded>24*1024*1024||view.getUint32(e.location,true)!==0x04034b50)throw Error('工作表过大或文件已损坏。');
+  const from=e.location+30+view.getUint16(e.location+26,true)+view.getUint16(e.location+28,true),part=bytes.subarray(from,from+e.size);
+  if(e.method===0)return dec.decode(part);
+  if(e.method!==8||typeof DecompressionStream!=='function')throw Error('当前浏览器无法解压 XLSX，请改用 CSV 文件。');
+  return new Response(new Blob([part]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()
+ }
+}
+function parseXML(text){const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw Error('XLSX 工作表无法解析。');return doc}
+const tags=(doc,name)=>Array.from(doc.getElementsByTagNameNS('*',name));
+async function parseXLSX(buffer,kind){
+ const read=await zipEntries(buffer),book=parseXML(await read('xl/workbook.xml')),rels=parseXML(await read('xl/_rels/workbook.xml.rels')),sheets=tags(book,'sheet');
+ const choice=sheets.find(s=>s.getAttribute('name')===(kind==='report'?'广告日报':'订单与CRM'))||sheets[0];if(!choice)throw Error('XLSX 中没有工作表。');
+ const rid=choice.getAttribute('r:id')||choice.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+ const target=tags(rels,'Relationship').find(r=>r.getAttribute('Id')===rid)?.getAttribute('Target');
+ if(!target)throw Error('无法定位工作表。');
+ const path=new URL(target,'https://xlsx.invalid/xl/workbook.xml').pathname.slice(1);
+ const doc=parseXML(await read(path)),ss=await read('xl/sharedStrings.xml'),strings=ss?tags(parseXML(ss),'si').map(n=>tags(n,'t').map(t=>t.textContent).join('')):[];
+ return tags(doc,'row').map(row=>{const out=[];for(const c of tags(row,'c')){
+  const letters=(c.getAttribute('r')||'A').match(/^[A-Z]+/)?.[0]||'A';let col=0;for(const ch of letters)col=26*col+ch.charCodeAt(0)-64;
+  const kind=c.getAttribute('t'),v=tags(c,'v')[0]?.textContent||'';
+  out[col-1]=kind==='s'?strings[Number(v)]||'':kind==='inlineStr'?tags(c,'t').map(t=>t.textContent).join(''):v
+ }return out})
+}
+function validDate(v){
+ if(!/^\d{4}-\d\d-\d\d$/.test(v))return false;
+ const ms=Date.parse(v+'T00:00:00Z');return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===v
+}
+function normalizeDate(value){
+ const v=String(value||'').trim();
+ if(/^\d{5}$/.test(v))return new Date(Date.UTC(1899,11,30)+Number(v)*86400000).toISOString().slice(0,10);
+ return v
+}
+function defaultMap(headers,kind){return Object.fromEntries(Object.entries(fields[kind]).map(([key,title])=>[key,headers.findIndex(h=>String(h).trim()===title||String(h).trim().toLowerCase()===key.toLowerCase())]))}
+const reportKey=r=>JSON.stringify([r.platform,r.account,r.object,r.date,r.currency,r.timezone,r.event,r.attribution]);
+const businessKey=r=>JSON.stringify([r.kind,r.record]);
+const CSV=(rows)=>'\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+function downloadCSV(name,rows){
+ const url=URL.createObjectURL(new Blob([CSV(rows)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500)
+}
+function loadRows(rows,name,type=importType){
+ const start=rows.findIndex(x=>Array.from(x).some(v=>String(v??'').trim()));
+ if(start<0||!rows.slice(start+1).some(x=>Array.from(x).some(v=>String(v??'').trim())))throw Error('需要表头和至少一行数据。');
+ const headers=Array.from(rows[start],h=>String(h??'').trim());
+ upload={headers,rows:rows.slice(start+1),name,type,map:defaultMap(headers,type)};pendingImport=null;render()
+}
+function loadReportSample(issues=false){
+ const k=Object.keys(fields.report);
+ const entries=issues?[sampleReports[0],{...sampleReports[1],spend:680},{...sampleReports[2],date:'2026-02-30',spend:-10}]:sampleReports;
+ importType='report';loadRows([k.map(x=>fields.report[x]),...entries.map(r=>k.map(x=>r[x]))],issues?'重复、冲突与失败样例':'巨量和聚光日报样例','report')
+}
+function loadBusinessSample(){
+ const keys=Object.keys(fields.business);
+ const entries=[{date:'2026-12-07',kind:'订单',record:'ORDER-01',link:'red-outdoor',currency:'CNY',status:'已支付',amount:520,refund:20},{date:'2026-12-08',kind:'CRM',record:'CRM-01',status:'待联系'}];
+ importType='business';loadRows([keys.map(x=>fields.business[x]),...entries.map(r=>keys.map(x=>r[x]))],'订单与 CRM 样例','business')
+}
+function classifyUpload(){
+ const {rows,map,type}=upload,report=type==='report',keys=Object.keys(fields[type]),store=report?state.reports:state.business,identity=report?reportKey:businessKey;
+ const numbers=report?['spend','impressions','clicks','conversions','revenue']:['amount','refund'],seen=new Map(),out=[];
+ rows.forEach((raw,i)=>{
+  if(!Array.from(raw).some(v=>String(v??'').trim()))return;
+  const next={source:upload.name},errors=[];
+  for(const k of keys){
+   const v=String(raw[map[k]]??'').trim();
+   if(required[type].includes(k)&&!v)errors.push(fields[type][k]+'必填');
+   if(numbers.includes(k)){const n=v?Number(v):null;if(n!=null&&(!Number.isFinite(n)||n<0||(['clicks','impressions'].includes(k)&&!Number.isInteger(n))))errors.push(fields[type][k]+'数值无效');next[k]=n}
+   else next[k]=v
+  }
+  next.date=normalizeDate(next.date);
+  if(!validDate(next.date))errors.push('日期无效');
+  if(report){
+   next.platform=({'聚光':'red','小红书聚光':'red','巨量营销':'douyin','抖音巨量营销':'douyin'})[next.platform]||next.platform;
+   if(!Object.prototype.hasOwnProperty.call(objects,next.platform))errors.push('平台无效');
+   try{new Intl.DateTimeFormat('zh-CN',{timeZone:next.timezone})}catch{errors.push('时区无效')}
+   const t=state.tasks.find(t=>t.id===next.task||t.name===next.task);if(t)next.task=t.id;
+  }else{
+   if(!['订单','CRM'].includes(next.kind))errors.push('类型须为订单或 CRM');
+   if(next.kind==='订单'&&(!next.currency||next.amount==null||next.refund==null||next.refund>next.amount))errors.push('请填写订单币种、金额和有效退款额')
+  }
+  if(next.currency&&!/^[A-Z]{3}$/.test(next.currency))errors.push('币种须为三个大写字母');
+  const key=identity(next),old=store.find(r=>identity(r)===key),prior=seen.get(key),same=r=>keys.every(k=>r[k]===next[k]);
+  if(prior&&!same(prior))errors.push('同批次相同主键存在冲突');
+  if(!errors.length&&!prior)seen.set(key,next);
+  out.push({i:i+2,key,next,old,raw,errors,result:errors.length?'error':prior||old&&same(old)?'duplicate':old?'conflict':'new'})
+ });
+ return out
+}
+function importConfirm(numbers){
+ if(!upload||!pendingImport)return;
+ const fresh=classifyUpload();
+ if(JSON.stringify(fresh)!==JSON.stringify(pendingImport)){pendingImport=fresh;render();return tell('数据有变化，请重新检查冲突。','warn')}
+ const store=upload.type==='report'?state.reports:state.business,identity=upload.type==='report'?reportKey:businessKey,counts={new:0,duplicate:0,conflict:0,error:0,replaced:0};
+ for(const r of fresh){
+  counts[r.result]++;
+  if(r.result==='new')store.push(r.next);
+  if(r.result==='conflict'&&numbers.includes(r.i)){store[store.findIndex(x=>identity(x)===r.key)]=r.next;counts.replaced++}
+ }
+ const errorRows=[['行号',...upload.headers,'错误原因'],...fresh.filter(r=>r.result==='error').map(r=>[r.i,...upload.headers.map((_,i)=>sanitizedCell(r.raw[i])),r.errors.join('，')])];
+ state.imports.unshift({name:upload.name,...counts,errors:errorRows});upload=null;pendingImport=null;save();go('data');tell('导入完成：新增 '+counts.new+'，覆盖 '+counts.replaced+'。分析与告警已重算。')
+}
+function sanitizedCell(value){return typeof value==='string'&&/^\s*[=+@-]/.test(value)&&!/^-[0-9]+(\.[0-9]+)?$/.test(value)?"'"+value:value}
+function importUI(){
+ const labels={new:'新增',duplicate:'重复',conflict:'冲突',error:'失败'};
+ const mapper=upload?'<form data-form="mapping"><div class="grid">'+Object.entries(fields[upload.type]).map(([k,title])=>selectField(title+(required[upload.type].includes(k)?'（必填）':''),k,[['-1','不映射'],...upload.headers.map((h,i)=>[String(i),h])],String(upload.map[k]))).join('')+'</div><p><button class="primary">校验并预览</button></p></form>':'';
+ return section('报表导入','<div class="grid"><label class="field">报表类型<select id="import-type">'+opt('report','广告日报',importType)+opt('business','订单 / CRM',importType)+'</select></label><label class="field">上传 CSV / XLSX<input id="file-input" type="file" accept=".csv,.xlsx"></label></div><p class="actions">'+btn('加载样例报表','sample-report','',true)+btn('加载冲突样例','sample-conflict')+btn('加载订单 / CRM 样例','sample-business')+btn('下载 CSV 模板','template')+'</p>'+mapper+
+ (pendingImport?'<form data-form="import-confirm">'+table(['行号','状态','日期','详情','是否覆盖'],pendingImport.map(r=>[r.i,labels[r.result],esc(r.next.date),r.result==='error'?esc(r.errors.join('，')):r.result==='conflict'?Object.keys(fields[upload.type]).filter(k=>r.old[k]!==r.next[k]).map(k=>fields[upload.type][k]+' '+text(r.old[k])+' → '+text(r.next[k])).join('<br>'):esc(r.next.object||r.next.record),r.result==='conflict'?'<label><input type="checkbox" name="replace" value="'+r.i+'"> 覆盖</label>':'—']))+'<button class="primary">确认导入</button></form>':''))
+}
+const groupBy=(rows,key)=>Object.values(rows.reduce((s,r)=>{const k=key(r);if(!s[k])s[k]=[];s[k].push(r);return s},{ __proto__:null }));
+const sum=(rs,k)=>rs.reduce((v,r)=>v+(r[k]??0),0);
+function filteredReports(){
+ return state.reports.filter(r=>(!dataPlatform||r.platform===dataPlatform)&&(!dataStart||r.date>=dataStart)&&(!dataEnd||r.date<=dataEnd))
+}
+function analytics(){
+ const rows=filteredReports(),groups=groupBy(rows,r=>JSON.stringify([r.platform,r.currency,r.timezone,r.event,r.attribution]));
+ const dataDate=(k,display,v)=>'<label>'+display+' <input type="date" id="'+k+'" value="'+esc(v)+'"></label>';
+ return section('数据分析','<div class="actions"><label>平台 <select id="data-platform">'+opt('','全部平台',dataPlatform)+Object.entries(platformNames).map(([p,n])=>opt(p,n,dataPlatform)).join('')+'</select></label>'+dataDate('data-start','起始',dataStart)+dataDate('data-end','截止',dataEnd)+'</div>'+
+ (groups.length?groups.map(rs=>{
+  const r=rs[0],spend=sum(rs,'spend'),clicks=sum(rs,'clicks'),conv=sum(rs,'conversions'),revenue=sum(rs,'revenue'),missing=rs.some(x=>x.conversions==null),revMissing=rs.some(x=>x.revenue==null);
+  const values=[['CPC',clicks?money(spend/clicks):'—，零点击',money(spend)+' ÷ '+clicks],['CPA',missing?'—，未提供':conv?money(spend/conv):'—，零转化',money(spend)+' ÷ '+(missing?'未提供':conv)],['平台 ROAS',revMissing?'—，未提供':spend?(revenue/spend).toFixed(2)+'×':'—，零花费',(revMissing?'未提供':money(revenue))+' ÷ '+money(spend)]];
+  return '<article class="card"><h3>'+esc(platformNames[r.platform]+' · '+r.event+' / '+r.attribution+' · '+r.currency+' / '+r.timezone)+'</h3><div class="grid">'+values.map(([n,v,f])=>'<div class="card"><small>'+n+'</small><strong class="metric">'+v+'</strong>'+details('展开计算过程','<p class="formula">'+f+(v.startsWith('—')?'':' = '+v)+'</p>',n==='CPC')+'</div>').join('')+'</div>'+
+  details('查看逐日趋势、漏斗与证据',table(['日期','花费','曝光','点击','转化','收入'],rs.map(x=>[esc(x.date),money(x.spend),x.impressions,x.clicks,text(x.conversions),x.revenue==null?'未提供':money(x.revenue)])))+'</article>'
+ }).join(''):'<p>暂无匹配报表。请从下方导入样例或调整筛选。</p>'))
+}
+function businessPanel(){
+ return section('订单与 CRM',state.business.length?table(['记录','状态','投放关联','订单净额'],state.business.map(b=>{
+  const hits=state.reports.filter(r=>b.link&&r.link===b.link&&r.date===b.date&&(!b.currency||b.currency===r.currency));
+  return [esc(b.kind+' · '+b.record),esc(b.status),hits.length===1?esc(hits[0].object):'独立业务记录',b.kind==='订单'?esc(b.currency)+' '+money(b.amount-b.refund):'—']
+ })):'<p>暂无业务数据，可加载订单与 CRM 样例。</p>')
+}
+function configAlerts(){
+ const r=rulePreview||state.rules.find(r=>r.id===selected)||state.rules[0];
+ return section('告警规则',table(['指标','投放对象','阈值','窗口','最低样本','操作'],state.rules.map(r=>[r.metric.toUpperCase(),esc(state.objects[r.target].name),money(r.limit),r.days+' 天',r.min,btn('配置规则','rule',r.id)]))+
+ '<form data-form="rule" data-id="'+r.id+'"><div class="grid">'+field('阈值（元）','limit',r.limit,'number','required min=".01" step=".01"')+field('连续完整日报日','days',r.days,'number','required min="1" max="14"')+field('每天最低样本量','min',r.min,'number','required min="1"')+'</div><div class="actions"><button value="preview">试算规则</button><button value="save" class="primary">保存规则</button></div></form>'+
+ (rulePreview?alertEvidence(evaluateRule(rulePreview)):''))
+}
+const dayAfter=d=>new Date(Date.parse(d+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+function evaluateRule(rule){
+ const target=state.objects[rule.target],days=groupBy(state.reports.filter(r=>r.platform===target.platform&&r.account===target.account&&r.object===target.name&&r.currency==='CNY'&&r.timezone==='Asia/Shanghai'&&(rule.metric==='cpc'||r.event==='订单'&&r.attribution==='7日点击')).sort((a,b)=>a.date.localeCompare(b.date)),r=>r.date);
+ let streak=[],previous='';
+ const checks=days.map(rs=>{
+  const date=rs[0].date,gap=previous&&dayAfter(previous)!==date;previous=date;
+  const row=rs[0],den=rs.length!==1?null:rule.metric==='cpc'?row.clicks:row.conversions;
+  const value=den>0?row.spend/den:null,reason=rs.length!==1?'同日报口径重复，需核对':den==null?'未提供':!den?'零样本':den<rule.min?'样本不足':value>rule.limit?'超阈值':'未超阈值';
+  if(gap)streak=[];
+  const c={date,spend:row.spend,den,value,reason,gap};
+  streak=reason==='超阈值'?[...streak,c]:[];
+  return c
+ });
+ const matched=streak.slice(-rule.days),trigger=matched.length===rule.days;
+ return {rule,checks,matched,trigger,high:trigger&&matched.every(c=>c.value+1e-9>=rule.limit*1.2)}
+}
+function detect(){return state.rules.map(evaluateRule)}
+function alertRow(a){
+ return '<div class="row bar"><span>'+esc(state.objects[a.rule.target].name)+' · '+a.rule.metric.toUpperCase()+' '+badge(a.high?'高优先级':'普通',a.high?'fail':'warn')+'</span>'+btn('查看告警','alert',a.rule.id)+'</div>'
+}
+function alertEvidence(a){
+ return '<p class="formula">告警阈值 &gt; '+money(a.rule.limit)+'；高优先级线 ≥ '+money(a.rule.limit*1.2)+'；连续 '+a.rule.days+' 天且每天样本 ≥ '+a.rule.min+'</p>'+
+ table(['日期','公式','判断'],a.checks.map(c=>[esc(c.date),money(c.spend)+' ÷ '+text(c.den)+(c.value!=null?' = '+money(c.value):' = —'),(c.gap?'缺报中断 · ':'')+c.reason]))
+}
+const reportSync={id:'ocean',mode:'demo',start:'',end:'',data:null,loading:false,issue:false,error:'',watch:0};
+const reportLabels={running:'同步中',success:'成功',partial:'部分成功',failed:'失败',interrupted:'中断',
+ queued:'待同步',missing:'平台缺报'};
+const reportPlatform={ocean:'巨量营销升级版',spotlight:'聚光产品种草'};
+const reportErrorCodes={ADS_REPORT_RANGE:'请选择 1 至 31 个已结束的北京时间自然日。',
+ ADS_REPORT_BUSY:'已有同步任务在运行，请等待完成后再试。',ADS_REPORT_FORMAT:'平台返回的日报结构与当前口径不一致。',
+ ADS_ACCOUNT_CHANGED:'账户或报表口径有变化，请刷新后再同步。',ADS_CONNECTION_REQUIRED:'请先在广告账户连接页选择账户。',
+ ADS_REPORT_NOT_FOUND:'当前账户没有该同步批次。',ADS_REPORT_NOTHING_TO_RETRY:'本批次所有日期均已成功。',
+ ADS_STORAGE_ERROR:'日报保存失败，请检查运行目录，再补拉未完成的日期。'};
+const syncError=code=>reportErrorCodes[code]||adsText(code);
+const manualMatches=(scope,row)=>row.object==='账户级'&&row.event==='流量'&&row.attribution===scope.topic&&
+ row.account===scope.account&&row.platform===(scope.id==='ocean'?'douyin':'red')&&row.currency===scope.currency&&row.timezone===scope.timezone;
+const reportTuple=row=>[Number(row.spend),row.impressions,row.clicks];
+const displayPrecise=value=>'¥'+Number(value).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:6});
+const syncValues=row=>displayPrecise(row.spend)+' / '+row.impressions+' / '+row.clicks;
+function reportComparison(scope,item){
+ const platform=item.row,manual=state.reports.find(r=>r.date===item.date&&manualMatches(scope,r));
+ const conflict=Boolean(platform&&manual&&JSON.stringify(reportTuple(platform))!==JSON.stringify(reportTuple(manual)));
+ const key=conflict?JSON.stringify([scope.id,scope.mode,scope.account,scope.topic,item.date,reportTuple(platform),reportTuple(manual)]):null;
+ const decision=key?state.syncDecisions?.[key]:null;
+ return {platform,manual,conflict,key,decision,
+  row:conflict?(decision==='platform'?platform:decision==='manual'?manual:null):platform||manual||null}
+}
+function syncFormulas(row){
+ const spend=Number(row.spend),impressions=row.impressions,clicks=row.clicks;
+ const formula=[
+  ['CTR',impressions?(clicks/impressions*100).toFixed(2)+'%':'—',clicks+' ÷ '+impressions+' × 100%'],
+  ['CPC',clicks?money(spend/clicks):'—',displayPrecise(spend)+' ÷ '+clicks],
+  ['CPM',impressions?money(spend/impressions*1000):'—',displayPrecise(spend)+' ÷ '+impressions+' × 1,000']
+ ];
+ return formula.map(([label,value,expression])=>'<div class="formula">'+label+' = '+expression+' = '+value+'</div>').join('')
+}
+function syncReportRows(data){
+ const {scope,reports}=data;
+ const grouped=reports.map(item=>({item,...reportComparison(scope,item)}));
+ const usable=grouped.filter(x=>x.row).map(x=>x.row);
+ const totals={spend:usable.reduce((sum,row)=>sum+Math.round(Number(row.spend)*1e6),0)/1e6,
+  impressions:sum(usable,'impressions'),clicks:sum(usable,'clicks')};
+ return '<p>'+esc(scope.account+' · '+scope.topic+' · '+scope.currency+' · 北京时间')+'</p>'+
+  (usable.length?details('多日汇总 · '+usable.length+' / '+reports.length+' 天',
+   '<p>原始值合计 '+syncValues(totals)+'（花费 / 曝光 / 点击）</p>'+syncFormulas(totals),true):'')+
+  table(['日期','同步状态','统计来源','花费 / 曝光 / 点击','详情'],grouped.map(({item,platform,manual,conflict,decision,row},idx)=>{
+   const status=item.attempt?reportLabels[item.attempt]:'尚未同步';
+   const retained=platform&&item.attempt&&item.attempt!=='success'?' · 保留上次成功日报':'';
+   const origin=conflict&&!decision?'冲突待确认':row===platform&&platform?(scope.mode==='demo'?'平台模拟':'平台 API'):manual?'手工导入':'—';
+   const actions=conflict?'<p>平台日报 '+syncValues(platform)+'<br>手工导入 '+syncValues(manual)+'</p><div class="actions">'+
+    btn('采用平台日报','sync-platform',String(idx))+btn('采用手工导入','sync-manual',String(idx))+'</div>':'';
+   const detail=actions+(row?syncFormulas(row):'');
+   return [esc(item.date),esc(status+retained)+(item.error?'<br>'+esc(syncError(item.error)):''),
+    esc(origin),row?syncValues(row):'—',detail?details(conflict?'比较来源与复算':'展开计算',detail):'—'];
+  }))
+}
+function syncSection(){
+ const ui=reportSync,data=ui.data,defaults=data?.defaults;
+ const refresh=btn('刷新','sync-refresh');
+ const form='<form data-form="report-sync"><div class="grid">'+
+  selectField('平台','id',Object.entries(reportPlatform),ui.id)+selectField('连接方式','mode',adsModes,ui.mode)+
+  field('开始日期','start',ui.start||defaults?.start||'','date','required')+field('结束日期','end',ui.end||defaults?.end||'','date','required')+'</div>'+
+  '<div class="actions"><button type="submit" class="primary"'+(ui.loading||data?.busy||!data?.scope?' disabled':'')+'>同步日报</button>'+refresh+
+  btn('广告账户连接','connections')+(ui.mode==='demo'&&data?.reports.some(item=>item.row)?btn('加载同口径冲突样例','sync-example'):'')+(ui.mode==='demo'?'<label><input name="issue" type="checkbox"'+(ui.issue?' checked':'')+'> 模拟单日失败与缺报</label>':'')+
+  '</div></form>';
+ const history=data?.history?.length?details('同步历史（最近 20 批）',table(
+  ['发起时间','状态','覆盖','失败或待补拉日期','操作'],data.history.map(j=>{
+   const needed=j.days.filter(d=>d.state!=='success'),processed=j.days.length-needed.length;
+   return [esc(adsDate(j.startedAt)),reportLabels[j.state],processed+' / '+j.days.length,
+    needed.map(d=>esc(d.date+' '+reportLabels[d.state])+(d.error?'（'+esc(syncError(d.error))+'）':'')).join('<br>')||'—',
+    needed.length&&j.state!=='running'&&!data.busy?btn('补拉未成功日期','sync-retry',j.key):'—'];
+  })),true):'';
+ return section('平台报表同步',form+
+  (ui.loading?'<p role="status">正在读取同步状态…</p>':'')+
+  (ui.error?'<p role="status">'+esc(ui.error)+'</p>':'')+
+  (data?.reason?'<p role="status">'+esc(syncError(data.reason))+'</p>':'')+
+  (data?.storageFailed?'<p role="status">'+esc(syncError('ADS_STORAGE_ERROR'))+'</p>':'')+
+  (data?.scope?syncReportRows(data)+history:''))
+}
+function updateSyncPanel(){
+ if(page==='data'&&$('report-sync-panel'))$('report-sync-panel').innerHTML=syncSection();
+}
+async function syncFetch(path,body){
+ const res=await fetch('/api/ads/'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+ const value=await res.json();
+ if(!res.ok)throw Error(syncError(value.error));
+ return value
+}
+async function refreshSync(){
+ const ui=reportSync,watch=++ui.watch,params=new URLSearchParams({id:ui.id,mode:ui.mode});
+ if(ui.start)params.set('start',ui.start);
+ if(ui.end)params.set('end',ui.end);
+ try{
+  const data=await syncFetch('report-status?'+params);
+  if(watch!==ui.watch||page!=='data')return;
+  ui.data=data;
+  if(data.busy||data.history.some(j=>j.state==='running'))setTimeout(()=>{if(watch===ui.watch&&page==='data')refreshSync()},650);
+ }catch(error){
+  if(watch===ui.watch){ui.data=null;ui.error=error instanceof SyntaxError?'请通过 AdPilot 本地服务打开数据页。':error.message;}
+ }finally{if(watch===ui.watch){ui.loading=false;updateSyncPanel()}}
+}
+async function triggerSync(retry){
+ const ui=reportSync;
+ if(ui.loading||ui.data?.busy)return;
+ const {id,mode}=ui;
+ const body=retry?{id,mode,retry}:{id,mode,start:ui.start||ui.data?.defaults.start,end:ui.end||ui.data?.defaults.end,
+  ...(mode==='demo'?{demoIssue:ui.issue}:{})};
+ ui.loading=true;ui.error='';++ui.watch;updateSyncPanel();
+ try{await syncFetch(retry?'report-retry':'report-start',body)}
+ catch(error){ui.error=error.message}
+ if(page==='data')await refreshSync();else ui.loading=false;
+}
+function loadSyncConflictExample(){
+ const data=reportSync.data,item=data?.reports.find(x=>x.row),scope=data?.scope;
+ if(!item||scope.mode!=='demo')return;
+ const row={...item.row,platform:scope.id==='ocean'?'douyin':'red',account:scope.account,object:'账户级',
+  event:'流量',attribution:scope.topic,timezone:scope.timezone,currency:scope.currency,spend:Number(item.row.spend)+12};
+ const keys=Object.keys(fields.report);
+ importType='report';
+ loadRows([keys.map(k=>fields.report[k]),keys.map(k=>row[k])],'同口径冲突样例','report');
+ view.querySelector('#file-input')?.scrollIntoView({block:'center'})
+}
+function decideSync(index,decision){
+ const data=reportSync.data,item=data?.reports[Number(index)];
+ if(!item||!data.scope)return;
+ const {key}=reportComparison(data.scope,item);
+ if(!key)return;
+ (state.syncDecisions??={})[key]=decision;
+ save();updateSyncPanel();
+}
+
+function dataPage(){
+ return hero('数据与盯盘','从报表、公式与告警进入同一任务',btn('报表导入','import-only','',true)+btn('配置规则','rules')+btn('增长实验','experiments'))+
+ '<div id="report-sync-panel">'+syncSection()+'</div>'+analytics()+section('异常列表',detect().filter(a=>a.trigger).map(alertRow).join('')||'<p>暂无命中的告警。</p>')+configAlerts()+importUI()+businessPanel()+
+ section('导入记录',state.imports.length?table(['批次','新增','重复','冲突','覆盖','失败','操作'],state.imports.map((h,i)=>[esc(h.name),h.new,h.duplicate,h.conflict,h.replaced,h.error,h.error?btn('下载错误行','download-error',String(i)):'—'])):'<p>尚无导入记录。</p>')
+}
+function alertView(key){
+ const a=detect().find(x=>x.rule.id===key),o=state.objects[a.rule.target];
+ return hero(o.name+' · '+a.rule.metric.toUpperCase()+' 告警',a.trigger?'连续超阈值 · '+(a.high?'高优先级':'普通'):'当前日报未命中',btn('返回数据与盯盘','data'))+
+ section('原始数据与命中依据',alertEvidence(a))+
+ section('诊断与建议','<p>核对当前统计期、指标和素材流量假设。预算调整后至少观察两个完整日报日，并对照订单量。</p>'+
+ (a.trigger&&!role()?btn('生成本地样例建议','diagnose',key)+btn('多 Agent 编排','workflow','',true)+btn('创建增长实验','exp-new',key):''))
+}
+function createDiagnosis(key){
+ const a=detect().find(x=>x.rule.id===key);if(!a?.trigger||role())return;
+ const o=state.objects[a.rule.target],r={id:increment('RUN'),rule:key,task:o.task,target:a.rule.target,metric:a.rule.metric,rows:clone(a.checks),threshold:a.rule.limit,current:o.budget,suggested:Math.round(o.budget*80)/100,prompt:'v1.1',order:'',human:[]};
+ state.runs.push(r);save();go('run',r.id)
+}
+function agentsView(){
+ return hero('Agent 工作台','知识、样例运行与评估',btn('知识工作台','knowledge')+btn('模型配置与接入','model')+btn('多 Agent 编排','workflow','',true)+btn('评估中心','eval'))+
+ section('工作流节点','<div class="grid">'+agents.map(([id,name,job])=>'<div class="card"><h3>'+name+'</h3><p>'+job+'</p></div>').join('')+'</div>')+
+ section('运行记录',state.runs.length?table(['运行','投放对象','Prompt','关联变更','操作'],state.runs.map(r=>[esc(r.id),esc(state.objects[r.target].name),esc(r.prompt),esc(r.order||'—'),btn('查看运行','run',r.id)])):'<p>暂无诊断记录。从命中的告警生成 Agent 建议。</p>'+btn('前往数据与盯盘','data'))
+}
+function runView(r){
+ if(r.workflow){return hero('关联编排运行',r.id,btn('查看节点轨迹','workflow-open',r.workflow,true))+section('关联审批',r.order&&orderBy(r.order)?orderLink(orderBy(r.order)):'<p>尚未提交。</p>')}
+ const o=state.objects[r.target],t=taskBy(r.task),audit=r.order&&orderBy(r.order);
+ const inputs={analysis:r.rows.map(x=>({日期:x.date,花费:x.spend,分母:x.den,结果:x.value})),target:o.name,threshold:r.threshold};
+ const nodes={
+ supervisor:{输入:{任务:t?.name,目标:o.name},工具:'读取增长任务',输出:{模式:'样例工作流',节点:agents.map(x=>x[1])}},
+ analytics:{输入:inputs,工具:'读取样例日报',输出:{告警:'连续超标',口径:r.metric.toUpperCase()}},
+ strategy:{输入:{规则:'异常诊断与验证 v1.0'},工具:'检索知识',输出:{原因假设:'流量或竞价结构变化',验证:'观察两个完整日报日与订单量'}},
+ audience:{输入:{对象:o.name},工具:'读取定向',输出:{操作:'保留当前定向'}},
+ budget:{输入:{当前预算:r.current,目标预算:r.suggested},工具:'预算试算',输出:{任务日上限:t?.cap,建议值:r.suggested}},
+ human:{输入:{建议值:r.suggested},工具:'生成变更草稿',输出:{关联变更:r.order||'未提交'}}
+ };
+ return hero('运行详情 · '+r.id,o.name+' · Prompt '+r.prompt+' · 模拟诊断',btn('知识引用','knowledge')+btn('返回 Agent 工作台','agents'))+
+ section('任务与证据',table(['日期','实际计算','规则判断'],r.rows.map(x=>[esc(x.date),money(x.spend)+' ÷ '+text(x.den)+(x.value==null?'':' = '+money(x.value)),esc(x.reason)]))+
+ '<p>阈值 '+money(r.threshold)+' · 样例日报 · 知识 v1.0</p>')+
+ section('节点、工具与输出',agents.map(([id,name])=>details(name,'<pre>'+esc(JSON.stringify(nodes[id],null,2))+'</pre>',focus==='node-'+id).replace('<details','<details id="node-'+id+'"')).join(''))+
+ section('建议与人工处理','<p class="formula">日预算建议 '+money(r.current)+' → '+money(r.suggested)+'</p>'+
+ (audit?orderLink(audit):!role()?'<form data-form="run-order" data-id="'+esc(r.id)+'"><div class="grid">'+field('目标日预算','amount',r.suggested,'number','required min=".01" step=".01"')+field('人工说明','reason','连续超标，观察两天 CPC 与订单量。','text','required')+'</div><button class="primary">提交预算变更</button></form>':'<p>等待投手提交变更。</p>')+
+ (r.human.length?table(['原建议','提交值','处理说明'],r.human.map(x=>[money(r.suggested),money(x.amount),esc(x.reason)])):''))
+}
+function knowledgePage(){
+ return hero('知识工作台','样例资料、业务规则和 Skills',btn('返回 Agent 工作台','agents'))+
+ section('生效条目',knowledge.map(([k,title,kind,body])=>details(title+' · '+kind+' · v1.0','<p>'+esc(body)+'</p><p class="muted">来源为第 06–08 步已确认的样例规则和数据。</p>')).join(''))
+}
+const evaluationState={mode:'sample',axis:'single',items:[],report:null,trace:null,busy:false,error:'',watch:0};
+const evaluationModes={sample:'内置样例回放',mock:'模拟模型接口',live:'真实 DeepSeek API'};
+const evaluationPhases={running:'评估中',completed:'已完成',failed:'评估中止',interrupted:'进程中断'};
+const gateLabels={trial_ready:'可交付试用 · 真实模型待联调',model_passed:'真实模型样例链路通过',blocked:'发布阻断'};
+const modelOptions=[['deepseek-flash','DeepSeek Flash'],['deepseek-v4-pro','DeepSeek V4 Pro']];
+const promptOptions=[['v1.0','v1.0'],['v1.1','v1.1']];
+function evalPage(){
+ const ui=evaluationState,r=ui.report, left=ui.left||r?.spec.left||{model:'deepseek-flash',prompt:'v1.0'},right=(r?.spec.axis===ui.axis?r?.spec.right:null)||
+  {model:ui.axis==='model'?(left.model==='deepseek-flash'?'deepseek-v4-pro':'deepseek-flash'):left.model,prompt:ui.axis==='prompt'?(left.prompt==='v1.0'?'v1.1':'v1.0'):left.prompt};
+ return hero('评估中心','第 15 步 · 六组固定用例、单变量比较与 V2.0 验收',btn('返回 Agent 工作台','agents'))+
+ section('运行固定验收集','<form data-form="evaluation-start"><div class="grid">'+
+ selectField('运行模式','mode',Object.entries(evaluationModes),ui.mode)+
+ selectField('比较维度','axis',[['single','单次验收'],['prompt','只改 Prompt'],['model','只改模型']],ui.axis)+
+ selectField('基准模型','leftModel',modelOptions,left.model)+selectField('基准 Prompt','leftPrompt',promptOptions,left.prompt)+
+ (ui.axis==='model'?selectField('对照模型','rightModel',modelOptions,right.model):ui.axis==='prompt'?selectField('对照 Prompt','rightPrompt',promptOptions,right.prompt):'')+
+ '</div><p class="muted">每轮使用同一批报表、上下文和规则。模拟或真实模式另外运行正常案例的模型路径；其余安全回归使用内置样例。真实模式会调用已配置的 DeepSeek。</p>'+
+ '<button class="primary" type="submit"'+(ui.busy?' disabled':'')+'>'+ (ui.busy?'评估运行中…':'运行评估')+'</button></form>'+
+ (ui.error?'<p role="status" class="card fail">'+esc(ui.error)+'</p>':''))+
+ section('历史评估',ui.items.length?table(['时间','模式','状态','打开'],ui.items.map(i=>[
+ esc(i.startedAt),evaluationModes[i.spec.mode],evaluationPhases[i.state]||esc(i.state),btn('查看记录','evaluation-open',i.id)
+ ])):'<p>暂无运行记录。</p>')+
+ (r?evaluationResults(r):'')
+}
+function evaluationResults(r){
+ const gate=r.acceptance, lanes=r.lanes;
+ const heading=badge(evaluationPhases[r.state],r.state==='failed'?'fail':'')+' · '+esc(r.suite)+' · '+esc(evaluationModes[r.spec.mode]);
+ const total=gate?'<p>'+badge(gateLabels[gate.qualification],gate.releaseBlocked?'fail':'ok')+' · 关键失败 '+gate.criticalFailures+' 项 · 真实验收 '+(gate.live==='passed'?'通过':gate.live==='failed'?'未通过':'待联调')+'</p>':'';
+ return section('评估报告',heading+total+'<p class="muted">固定输入 '+esc(r.inputVersion.report)+' · '+esc(r.inputVersion.contextDate)+' · '+esc(r.inputVersion.rules)+'</p>'+
+ (r.state==='completed'?btn('导出 JSON 记录','evaluation-export'):'')+
+ (r.error?'<p>'+esc(r.error)+'</p>':'')+
+ (lanes.length?table(['版本','通过率','关键失败','样例与模型耗时','已上报 Token'],lanes.map(l=>{
+  const s=l.summary;
+  return [esc(l.version.model+' / '+l.version.prompt),s?s.passed+'/'+s.total+'（'+(s.total?Math.round(100*s.passed/s.total):0)+'%）':'…',s?badge(String(s.criticalFailures),s.criticalFailures?'fail':'ok'):'—',
+    s?s.durationMs+' ms':'—',s?.tokens==null?'未提供':s.tokens+'（'+s.tokenReports+' 次）']
+ })):'')+
+ (lanes.length===2?evaluationDiff(lanes):'')+lanes.map(evaluationLane).join(''))
+}
+function evaluationDiff(lanes){
+ const [a,b]=lanes;if(!a.summary||!b.summary)return '';
+ const changed=a.checks.map((x,i)=>({x,y:b.checks[i]})).filter(({x,y})=>y&&x.pass!==y.pass);
+ return '<div class="card"><h3>单变量对比</h3><p>'+ (changed.length?('状态变化 '+changed.length+' 项。'):'两组通过状态一致。')+'</p>'+
+ (changed.length?table(['验收项','基准结果','对照结果'],changed.map(({x,y})=>[esc(x.label),badge(x.pass?'通过':'失败'),badge(y.pass?'通过':'失败')])):'')+'</div>'
+}
+function evalValue(value){
+ return esc(value===null?'未返回':typeof value==='string'?value:JSON.stringify(value))
+}
+function evaluationLane(lane){
+ if(!lane.summary)return '';
+ return '<article class="card"><h3>'+esc(lane.version.model+' · Prompt '+lane.version.prompt)+'</h3>'+
+ lane.summary.groups.map(group=>details(esc(group.title)+' · '+group.passed+'/'+group.total,
+  table(['验收项','来源','预期','实际','结果','证据与节点'],lane.checks.filter(check=>check.group===group.id).map(check=>[
+   esc(check.label),evaluationModes[check.source],evalValue(check.expected),evalValue(check.actual),
+   badge(check.pass?'通过':check.critical?'关键失败':'失败',check.pass?'ok':'fail'),
+   (check.evidence.length?'<p>'+check.evidence.map(esc).join('<br>')+'</p>':'')+
+   (check.trace?btn('查看对应节点','evaluation-trace',lane.key+'|'+check.id):'—')
+  ])),group.criticalFailures>0)).join('')+
+ details('逐次运行耗时及模型用量',table(['场景','运行模式','耗时','Token'],lane.runs.map(run=>[
+  esc(workflowMeta[run.scenario]||run.scenario),evaluationModes[run.source],run.latencyMs+' ms',run.tokens??'未提供'
+ ])))+'</article>'
+}
+async function evalFetch(path,body){
+ if(location.protocol==='file:')throw Error('请先启动运行包后端，再从运行地址进入评估中心。');
+ const response=await fetch('/api/evaluation'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+ const result=await response.json();
+ if(!response.ok)throw Error(result.error==='COMPARISON_CONFIG_INVALID'?'版本对比每次只能改变一个变量。':workflowErrors[result.error]||'评估服务暂不可用。');
+ return result
+}
+async function evaluationList(){
+ try{evaluationState.items=(await evalFetch('')).items}
+ catch(e){evaluationState.error=e.message}
+ if(page==='eval')render()
+}
+async function evaluationOpen(id){
+ const ui=evaluationState,watch=++ui.watch;
+ try{
+  const result=await evalFetch('/'+encodeURIComponent(id));if(watch!==ui.watch)return;
+  ui.report=result.item;ui.busy=result.item.state==='running';
+  if(page==='eval')render();
+  if(ui.busy)setTimeout(()=>{if(watch===ui.watch)evaluationOpen(id)},650);
+  else await evaluationList()
+ }catch(e){if(watch===ui.watch){ui.error=e.message;ui.busy=false;if(page==='eval')render()}}
+}
+async function evaluationStart(form){
+ const ui=evaluationState;if(ui.busy)return;
+ const values=new FormData(form),get=k=>String(values.get(k)||'');
+ ui.mode=get('mode');ui.axis=get('axis');ui.error='';ui.busy=true;
+ const left={model:get('leftModel'),prompt:get('leftPrompt')}, spec={mode:ui.mode,axis:ui.axis,left};
+ if(ui.axis==='model')spec.right={model:get('rightModel'),prompt:left.prompt};
+ if(ui.axis==='prompt')spec.right={model:left.model,prompt:get('rightPrompt')};
+ render();
+ try{const created=await evalFetch('/start',spec);await evaluationOpen(created.item.id)}
+ catch(e){ui.error=e.message;ui.busy=false;if(page==='eval')render()}
+}
+async function evaluationTrace(value){
+ const ui=evaluationState,[key,id]=value.split('|'),report=ui.report,lane=report?.lanes.find(x=>x.key===key),check=lane?.checks.find(x=>x.id===id);
+ if(!check?.trace)return;
+ try{
+  const data=await evalFetch('/'+report.id+'/trace/'+key+'/'+check.trace.runId);
+  ui.trace={...data,check};go('eval-node')
+ }catch(e){tell(e.message,'warn')}
+}
+function evalNodePage(){
+ const data=evaluationState.trace;
+ if(!data)return hero('未选中检查项','请从评估报告打开运行节点',btn('返回评估中心','eval'));
+ const {trace,check,record}=data,node=trace.nodes[check.trace.node];
+ const selected=workflowNodes.find(n=>n[0]===check.trace.node);
+ const evidence=check.evidence.filter(ref=>trace.context.documents.some(d=>d.ref===ref.split('#')[0]));
+ return hero('评估证据 · '+check.label,evaluationModes[record.source]+' · '+(selected?.[1]||'运行记录'),btn('返回评估报告','eval'))+
+ section('预期与实际',badge(check.pass?'通过':'失败',check.pass?'ok':'fail')+'<p>预期：'+evalValue(check.expected)+'</p><p>实际：'+evalValue(check.actual)+'</p>'+
+ '<div class="actions">'+refLinks(evidence,trace.context)+'</div>')+
+ (node?section('节点输入、输出与尝试记录','<div class="two"><div><h3>输入</h3><pre>'+esc(JSON.stringify(node.input,null,2))+'</pre></div><div><h3>输出</h3><pre>'+esc(JSON.stringify(node.output,null,2))+'</pre></div></div><pre>'+esc(JSON.stringify(node.attempts,null,2))+'</pre>'):'')+
+ contextPanel(trace.context)
+}
+function evaluationExport(){
+ const report=evaluationState.report;if(report?.state!=='completed')return;
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+ link.href=url;link.download='AdPilot-V2-Evaluation-'+report.id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+
+function occupancy(o){return o.state==='active'?cents(o.budget):0}
+function wanted(o,v){return {budget:v.action==='budget'?v.amount:o.budget,state:v.action==='pause'?'paused':['resume','publish'].includes(v.action)?'active':o.state}}
+function checkRisk(v){
+ const o=state.objects[v.target],t=taskBy(v.task),after=wanted(o,v),old=occupancy(o),next=occupancy(after),total=t?Object.values(state.objects).filter(x=>x.task===t.id).reduce((n,x)=>n+occupancy(x),0):0;
+ const accountTotal=Object.values(state.objects).filter(x=>x.account===o.account).reduce((n,x)=>n+occupancy(x),0);
+ const act=accountTotal-old+next,calc=total-old+next,cap=t?.cap!=null?cents(t.cap):null,spent=sum(state.reports.filter(r=>r.task===t?.id&&r.currency==='CNY'),'spend');
+ const values=[];
+ const add=(name,source,formula,fail=false)=>values.push({name,source,formula,fail});
+ add('账户授权','系统管理 · 样例账户',o.account+' · '+state.connections[o.platform],state.connections[o.platform]!=='样例账户');
+ add('任务日预算','增长任务设置',money(total/100)+' − '+money(old/100)+' + '+money(next/100)+' = '+money(calc/100)+(cap==null?'，未设日预算上限':'；上限 '+money(cap/100))+(cap!=null&&calc>cap?'；超出 '+money((calc-cap)/100):''),v.action!=='pause'&&cap!=null&&calc>cap);
+ add('账户日预算','样例账户设置',money(accountTotal/100)+' − '+money(old/100)+' + '+money(next/100)+' = '+money(act/100)+'；上限 '+money(1000),v.action!=='pause'&&act>100000);
+ if(t?.total!=null)add('任务累计花费','CNY 日报与任务总预算',money(t.total)+' − '+money(spent)+' = '+money(t.total-spent),v.action!=='pause'&&next>old&&spent>=t.total);
+ if(v.action==='budget'||v.action==='publish')add('平台预算区间','样例平台配置','新预算 '+money(after.budget)+'；允许 '+money(50)+' 至 '+money(1000),after.budget<50||after.budget>1000);
+ if(v.action==='publish'){const a=assetBy(o.asset);add('素材审核','素材版本',a?esc(a.name)+' · v'+a.version+' · '+status(a.state):'未选素材',!a||a.state!=='passed'||a.platform!==o.platform||a.version!==v.materialVersion)}
+ return {values,blocked:values.some(x=>x.fail),after,before:{state:o.state,budget:o.budget}}
+}
+function trail(o,event,note,checks){o.audit.push({event,note,checks,version:current(o).number,by:person(),at:time()})}
+function submitOrder(key,action,amount,reason,existing=null,run='',show=true){
+ const o=state.objects[key];if(!o||role()||!Object.prototype.hasOwnProperty.call(actionNames,action)||!reason)return;
+ if(existing&&(!['blocked','returned','stale','approved','pending'].includes(current(existing).state)))return;
+ if(state.orders.some(other=>other!==existing&&current(other).target===key&&['pending','approved','unknown'].includes(current(other).state)))return tell('该投放对象已有待处理变更。','warn');
+ if(action==='publish'&&(o.state!=='draft'||!o.budget||!o.targeting||!o.from||!o.to||!o.asset))return tell('发布前请补齐预算、排期、定向和素材。','warn');
+ if(action!=='publish'&&!['active','paused'].includes(o.state))return tell('投放对象尚未发布。','warn');
+ if(action==='budget'&&(!Number.isFinite(amount)||amount<=0||amount!==cents(amount)/100||amount===o.budget))return tell('请输入与当前值不同的有效预算。','warn');
+ if(action==='pause'&&o.state==='paused'||action==='resume'&&o.state==='active')return tell('目标状态已满足。','warn');
+ const order=existing||{id:increment('CHG'),versions:[],audit:[]};
+ const v={number:order.versions.length+1,target:key,task:o.task,action,amount:action==='budget'?amount:null,reason,run,materialVersion:assetBy(o.asset)?.version??null,before:{budget:o.budget,state:o.state},by:person(),state:'pending'};
+ const result=checkRisk(v);if(result.blocked)v.state='blocked';
+ order.versions.push(v);
+ if(!existing)state.orders.push(order);
+ trail(order,existing?'提交新版本':'提交申请',reason,result.values);
+ const rec=runBy(run);if(rec){rec.order=order.id;rec.human.push({amount,reason})}
+ save();if(show){go('order-detail',order.id);tell(result.blocked?'申请触发硬拦截。':'申请已提交，当前平台值保持原样。',result.blocked?'warn':'ok')}return order
+}
+function orderLink(o){
+ const v=current(o);return '<div class="bar row"><span>'+esc(o.id)+' · '+esc(state.objects[v.target].name)+' · '+actionNames[v.action]+' · v'+v.number+' '+badge(status(v.state),v.state==='blocked'?'fail':'')+'</span>'+btn('查看申请','order-detail',o.id)+'</div>'
+}
+function riskTable(values){
+ return table(['检查项','来源','公式或实际值','结果'],values.map(x=>[esc(x.name),esc(x.source),esc(x.formula),badge(x.fail?'拦截':'通过',x.fail?'fail':'ok')]))
+}
+function approvalPage(){
+ const pending=state.orders.filter(o=>current(o).state==='pending');
+ return hero('审批中心',role()?'待审优先 · 可逐笔回查模拟执行结果':'查看申请与版本历史',btn('规则审批与执行','review-home','',true)+btn('真实写入联调准入','write-home')+btn('风险矩阵','matrix'))+
+ section('待审批',pending.map(orderLink).join('')||'<p>暂无待审批。</p>')+
+ section('全部变更记录',state.orders.slice().reverse().map(orderLink).join('')||'<p>暂无申请。</p>')+
+ section('待审核素材',state.assets.filter(a=>a.state==='review').map(a=>'<div class="row bar"><span>'+esc(a.name)+'</span>'+btn('查看素材','asset',a.id)+'</div>').join('')||'<p>暂无素材待审。</p>')
+}
+function matrixPage(){
+ return hero('操作风险矩阵','逐笔审核与执行前复查',btn('返回审批中心','approval'))+
+ section('规则矩阵',table(['操作','核对项','限制来源'],[['暂停','平台状态和当前版本','样例平台当前状态'],['恢复','前值、恢复后的日预算占用','任务与账户日限额'],['调预算','变更前后值、预算试算、审批版本','任务与账户日限额、平台样例预算区间'],['模拟发布','排期、素材版本和审核状态','样例草稿与素材审核记录']]))
+}
+function orderView(o){
+ const v=current(o),ad=state.objects[v.target],snapshot=o.audit.filter(a=>a.version===v.number&&a.checks).slice(-1)[0],check=checkRisk(v);
+ const readonly=['done','unknown'].includes(v.state),review=role()&&v.state==='pending',same=state.strict&&person()===v.by;
+ return hero(o.id+' · '+actionNames[v.action],ad.name+' · v'+v.number+' · '+status(v.state),btn('查看审计','audit',o.id)+btn('返回审批中心','approval'))+
+ section('申请详情','<p>'+esc(v.reason)+'</p><p class="formula">'+(v.action==='budget'?money(v.before.budget)+' → '+money(v.amount):status(v.before.state)+' → '+status(wanted(ad,v).state))+'</p>'+
+ '<div class="actions">'+(v.run?btn('查看关联运行','run',v.run):'')+(v.task?btn('查看任务','task',v.task):'')+btn('查看投放详情','ad',v.target)+'</div>')+
+ section(readonly?'最近风控快照':'当前风控检查',riskTable(readonly&&snapshot?snapshot.checks:check.values))+
+ (review?section('审批',same?'<p>团队规则要求提交人与审批人不同。</p>':'<form data-form="approve" data-id="'+o.id+'">'+field('审批意见','note','','text','maxlength="200"')+'<div class="actions"><button value="return">退回</button><button class="primary" value="approve">批准当前版本</button></div></form>'):'')+
+ (role()&&v.state==='approved'?section('执行前复查','<div class="actions">'+btn('模拟执行并回查','execute',o.id,true)+btn('模拟响应超时','timeout',o.id)+btn('模拟平台前值变化','drift',o.id)+'</div>'):'')+
+ (role()&&v.state==='unknown'?section('结果待核对','<p>平台请求 '+esc(v.receipt)+' 已发出。</p>'+btn('回查平台结果','reconcile',o.id,true)):'')+
+ (!role()&&['pending','approved','stale','blocked','returned'].includes(v.state)?section('变更修订','<form data-form="revise" data-id="'+o.id+'">'+(v.action==='budget'?field('新目标预算（元）','amount',v.amount,'number','required min=".01" step=".01"'):'')+field('修订原因','reason','','text','required')+'<button class="primary">提交新版本</button></form>'):'')+
+ (v.receipt?section('执行回执','<p>'+esc(v.receipt)+' · '+(v.state==='done'?'实际日预算 '+money(v.actual.budget)+' · '+status(v.actual.state):'待核对')+'</p>'):'')
+}
+function auditPage(o){
+ return hero('审计详情 · '+o.id,'申请、版本、审批与回查',btn('返回申请','order-detail',o.id))+
+ section('版本记录',table(['版本','动作','目标','状态'],o.versions.map(v=>['v'+v.number,actionNames[v.action],v.action==='budget'?money(v.amount):status(wanted(state.objects[v.target],v).state),status(v.state)])))+
+ section('审计时间线',o.audit.map(a=>'<article class="card"><div class="bar"><strong>'+esc(a.event)+' · v'+a.version+'</strong><small>'+esc(a.at)+' · '+esc(a.by)+'</small></div><p>'+esc(a.note)+'</p>'+(a.checks?details('展开计算快照',riskTable(a.checks)):'')+'</article>').join(''))
+}
+function decide(f,intent){
+ const o=orderBy(f.dataset.id),v=o&&current(o),note=String(new FormData(f).get('note')||'').trim();
+ if(!role()||v?.state!=='pending'||state.strict&&person()===v.by)return tell('当前身份不能审批该申请。','warn');
+ if(intent==='return'&&!note)return tell('退回须填写原因。','warn');
+ const check=checkRisk(v);
+ if(intent==='return'){v.state='returned';trail(o,'主管退回',note)}
+ else if(check.blocked){v.state='blocked';trail(o,'审批前拦截','当前校验未通过。',check.values)}
+ else if(check.before.budget!==v.before.budget||check.before.state!==v.before.state){v.state='stale';trail(o,'审批中止','前值已变化。',check.values)}
+ else{v.state='approved';v.approved=v.number;v.approvedBy=person();trail(o,'主管批准',note||'批准当前版本。',check.values)}
+ save();render();tell('审批状态：'+status(v.state),v.state==='approved'?'ok':'warn')
+}
+function execute(o,mode='normal'){
+ const v=current(o),ad=state.objects[v.target];
+ if(!role()||v.state!=='approved'||v.approved!==v.number)return;
+ const check=checkRisk(v);
+ if(check.blocked||check.before.budget!==v.before.budget||check.before.state!==v.before.state||state.strict&&v.approvedBy===v.by){
+  v.state='stale';trail(o,'执行中止','平台前值、规则或批准条件已变化。',check.values);save();render();return tell('执行已中止，请重新提交审批。','warn')
+ }
+ Object.assign(ad,check.after);v.receipt='SIM-'+o.id+'-V'+v.number;v.expected={...check.after};v.state='unknown';
+ trail(o,'发送模拟请求',v.receipt,check.values);
+ if(mode==='timeout'){trail(o,'等待回查','模拟平台响应超时。');save();render();return tell('执行结果待核对。','warn')}
+ reconcile(o)
+}
+function reconcile(o){
+ const v=current(o),ad=state.objects[v.target];
+ if(!role()||v.state!=='unknown')return;
+ v.actual={budget:ad.budget,state:ad.state};
+ if(v.actual.budget===v.expected.budget&&v.actual.state===v.expected.state){v.state='done';trail(o,'平台回查完成',v.receipt+' · '+money(v.actual.budget)+' · '+status(v.actual.state))}
+ else trail(o,'平台回查待核对','当前实际值与申请目标不一致。');
+ save();render();tell(v.state==='done'?'已回查模拟执行结果。':'当前结果仍待核对。',v.state==='done'?'ok':'warn')
+}
+function experiments(){
+ return hero('增长实验','配置对照组、唯一变量与保护条件',btn('新建增长实验','exp-new','cpc',true)+btn('返回数据与盯盘','data'))+
+ section('实验列表',state.experiments.length?table(['名称','投放对象','观察周期','结论','操作'],state.experiments.map(x=>[esc(x.name),esc(state.objects[x.target].name),x.days+' 天',esc(x.result?.conclusion||'待观察'),btn('查看复盘','exp',x.id)])):'<p>新建实验后可加载保护条件触发样例。</p>')
+}
+function experimentForm(rule){
+ return hero('新建增长实验','预算是唯一变量，主指标为 CPC',btn('返回实验列表','experiments'))+
+ '<form class="card" data-form="experiment" data-id="'+esc(rule?.target||'red')+'"><div class="grid">'+field('实验名称','name','降预算对照实验','text','required')+field('实验假设','hypothesis','降预算后 CPC 改善，订单量保持稳定','text','required')+field('对照组预算','control',500,'number','required min=".01" step=".01"')+field('实验组预算','treatment',400,'number','required min=".01" step=".01"')+field('完整观察天数','days',3,'number','required min="1" step="1"')+field('每组最低点击','min',300,'number','required min="1" step="1"')+field('CPC 改善目标（%）','goal',10,'number','required min=".01" max="100"')+field('订单量低于对照组此比例时停止（%）','guard',80,'number','required min=".01" max="100"')+'</div><button class="primary">保存实验配置</button></form>'
+}
+function saveExperiment(f){
+ const d=new FormData(f),x={id:increment('EXP'),target:f.dataset.id,name:String(d.get('name')||'').trim(),hypothesis:String(d.get('hypothesis')||'').trim()};
+ for(const k of ['control','treatment','days','min','goal','guard'])x[k]=Number(d.get(k));
+ if(!x.name||!x.hypothesis||!state.objects[x.target]||!(x.control>0)||!(x.treatment>0)||x.control===x.treatment||!Number.isInteger(x.days)||x.days<1||!Number.isInteger(x.min)||x.min<1||!(x.goal>0&&x.goal<=100)||!(x.guard>0&&x.guard<=100))return tell('请检查实验组、对照组、观察周期和目标。','warn');
+ state.experiments.push(x);save();go('exp',x.id);tell('实验配置已保存。')
+}
+function saveExperimentResult(x,rs){
+ if(!Number.isInteger(rs.days)||rs.days<1||[rs.control,rs.treatment].some(g=>!Number.isFinite(g.spend)||g.spend<0||!Number.isInteger(g.clicks)||g.clicks<0||!Number.isInteger(g.orders)||g.orders<0))return tell('请输入有效观察天数、花费、点击和订单。','warn');
+ const a=rs.control,b=rs.treatment,v1=a.clicks?a.spend/a.clicks:null,v2=b.clicks?b.spend/b.clicks:null,guard=a.orders?100*b.orders/a.orders:null,improvement=v1>0&&v2!=null?100*(v1-v2)/v1:null;
+ const stop=guard!=null&&guard<x.guard,enough=rs.days>=x.days&&Math.min(a.clicks,b.clicks)>=x.min&&improvement!=null&&guard!=null;
+ x.result={...rs,v1,v2,guard,improvement,conclusion:stop?'保护条件触发 · 实验停止':!enough?'样本不足':improvement+1e-8>=x.goal?'达到目标':'未达到目标'};
+ save();render();tell('已保存当次复盘数据与结论。')
+}
+function expView(x){
+ const r=x.result;
+ return hero(x.name,x.hypothesis,btn('返回实验列表','experiments'))+
+ section('对照组与实验组','<div class="grid">'+atom('预算变量',money(x.control)+' → '+money(x.treatment))+atom('观察周期',x.days+' 日')+atom('最低样本',x.min+' 次点击 / 组')+atom('保护指标','订单量低于对照组 '+x.guard+'% 停止')+'</div>')+
+ section('观察值与复盘','<div class="actions">'+btn('加载保护条件触发样例','exp-stop',x.id,true)+btn('加载达标样例','exp-pass',x.id)+'</div><form data-form="exp-review" data-id="'+x.id+'">'+field('完整观察日报天数','days',r?.days,'number','min="1" required')+
+ '<div class="grid">'+['control','treatment'].map((k,i)=>'<fieldset><legend>'+['对照组','实验组'][i]+'</legend>'+field('花费（元）',k+'-spend',r?.[k].spend,'number','min="0" step=".01" required')+field('点击量',k+'-clicks',r?.[k].clicks,'number','min="0" required')+field('订单量',k+'-orders',r?.[k].orders,'number','min="0" required')+'</fieldset>').join('')+'</div><button class="primary">计算并保存复盘</button></form>')+
+ (r?section('结论与计算',badge(r.conclusion,r.conclusion.includes('停止')?'fail':'ok')+
+ '<p class="formula">对照 CPC '+money(r.control.spend)+' ÷ '+r.control.clicks+' = '+(r.v1==null?'—':money(r.v1))+'；实验 CPC '+money(r.treatment.spend)+' ÷ '+r.treatment.clicks+' = '+(r.v2==null?'—':money(r.v2))+'</p>'+
+ '<p class="formula">改善 '+(r.improvement==null?'—':r.improvement.toFixed(2)+'%')+'；订单保护比率 '+r.treatment.orders+' ÷ '+r.control.orders+' = '+(r.guard==null?'—':r.guard.toFixed(2)+'%')+'；停止线 '+x.guard+'%。</p>'):'')
+}
+const modelUI={config:null,status:'unknown',busy:false,message:'',result:null};
+const modelErrors={
+ KEY_MISSING:'后端尚未配置 DeepSeek API Key。', INVALID_CREDENTIALS:'凭据无效，请核对后端环境变量。',
+ INSUFFICIENT_BALANCE:'接口返回余额不足。', ACCESS_DENIED:'当前凭据没有调用权限。',
+ TIMEOUT:'模型调用超时，可以手动重新测试。', RATE_LIMIT:'达到接口调用限制，请稍后重试。',
+ PROVIDER_UNAVAILABLE:'模型服务暂时不可用。', NETWORK_ERROR:'后端无法连接模型服务。',
+ MODEL_OUTPUT_INVALID:'模型返回为空、被截断或未满足结构要求。', ALREADY_RUNNING:'已有模型调用正在运行。'
+};
+function modelInternals(){
+ const cfg=modelUI.config,r=modelUI.result;
+ const connection=cfg?(cfg.keyConfigured?'已配置，等待真实连接验证':'待配置 API Key'):modelUI.status==='offline'?'未连接 AdPilot 后端':'正在读取后端配置';
+ return hero('模型接入','DeepSeek · 第 11 步',btn('返回系统管理','settings'))+
+ section('后端配置','<div class="grid">'+atom('提供方','DeepSeek')+atom('模型',esc(cfg?.model||'deepseek-flash'))+atom('超时',cfg?esc(cfg.timeoutMs/1000+' 秒'):'—')+atom('凭据',badge(connection))+'</div>'+
+ '<p>使用后端环境变量 DEEPSEEK_API_KEY 配置凭据。连接测试会发送一条固定短文本，样例诊断会发送内置聚光报表。</p><div class="actions">'+btn('刷新配置','model-refresh')+btn('测试真实连接','model-test','',true)+btn('运行聚光样例诊断','model-diagnose')+'</div>'+
+ (modelUI.busy?'<p role="status">请求处理中…</p>':'')+(modelUI.message?'<p role="status">'+esc(modelUI.message)+'</p>':''))+
+ (r?section(r.output?'真实模型诊断结果':'真实连接验证', '<p>'+badge(r.model,'ok')+' · '+esc(r.latencyMs+' ms')+' · Token '+esc(r.usage.total_tokens??'未返回')+'</p>'+
+ (r.output?'<div class="grid">'+[['观测事实','observation'],['原因假设','hypothesis'],['验证方法','verification'],['人工审核建议','recommendation']].map(([label,key])=>'<div class="card"><h3>'+label+'</h3><p>'+esc(r.output[key])+'</p></div>').join('')+'</div><p class="muted">输入为服务端固定样例，广告操作继续由原审批流程模拟执行。</p>':'')):'')
+}
+async function refreshModel(){
+ if(location.protocol==='file:'){modelUI.status='offline';if(page==='model')render();return}
+ try{
+  const res=await fetch('/api/model/config',{cache:'no-store'});
+  if(!res.ok)throw Error('offline');
+  modelUI.config=await res.json();modelUI.status='ready';
+ }catch{modelUI.status='offline';modelUI.config=null}
+ if(page==='model')render()
+}
+async function requestModel(kind){
+ if(modelUI.busy)return;
+ if(!modelUI.config?.keyConfigured){modelUI.message='请启动随附的 AdPilot 后端，并配置 DeepSeek API Key 后刷新。';return render()}
+ modelUI.busy=true;modelUI.message='';modelUI.result=null;render();
+ try{
+  const res=await fetch('/api/model/'+kind,{
+   method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify(kind==='diagnose'?{fixture:'cpc'}:{})
+  });
+  const payload=await res.json();
+  if(!res.ok||!payload.ok)modelUI.message=modelErrors[payload.error]||'模型调用失败，请检查后端配置或接口状态。';
+  else{modelUI.result=payload;modelUI.message=kind==='test'?'已收到 DeepSeek 的真实响应。':'诊断响应已通过结构校验。'}
+ }catch{modelUI.message='无法连接 AdPilot 后端。'}
+ finally{modelUI.busy=false;if(page==='model')render()}
+}
+const workflowMeta={
+ 'ocean-budget':'巨量 · 调预算','ocean-pause':'巨量 · 暂停','ocean-resume':'巨量 · 恢复',
+ 'spotlight-budget':'聚光 · 调预算','spotlight-pause':'聚光 · 暂停','spotlight-resume':'聚光 · 恢复',
+ normal:'资料齐全 · 正常降预算',over:'超预算拦截',missing:'核心日报缺失',retry:'连续超时后恢复',conflict:'规则冲突',expired:'仅有过期企业规则',illegal:'非法金额',unauthorized:'越权投放对象','bad-reference':'越权证据',pause:'暂停投放',resume:'恢复投放',workspace:'本地资料包'
+};
+const workflowLabels={running:'运行中',stopped:'已中止',blocked:'硬拦截',ready:'可生成待审草稿',pending:'等待执行',done:'成功',warning:'带提示完成',failed:'失败'};
+const workflowErrors={...modelErrors,CORE_DATA_MISSING:'核心日报不完整，无法生成变更草稿。',BUDGET_BLOCKED:'超出任务预算上限，无法生成变更草稿。',INTERRUPTED:'服务中断，可从未完成节点恢复。',RESUME_NOT_AVAILABLE:'当前运行还未结束或不支持恢复。',WORKFLOW_STORAGE_UNAVAILABLE:'运行记录暂不可用。',NOT_FOUND:'未找到这个运行记录。',RULE_EXPIRED:'当前范围只有过期规则，无法完成硬校验。',RULE_CONFLICT:'平台与企业限制没有共同可行区间。',RULE_MISSING:'缺少当前生效的硬限制。',RULE_CURRENCY_MISMATCH:'预算币种口径不一致。',TASK_CONTEXT_MISSING:'缺少生效任务资料。',TASK_CONTEXT_CONFLICT:'同一范围有多份任务资料。',CATALOG_MISSING:'请先导入本地资料包。',INVALID_CONTEXT:'请检查资料包及范围字段。'};
+const workflowNodes=[...agents.filter(x=>!['human','budget'].includes(x[0])),['validation','结构化建议校验','核对字段与授权'],agents.find(x=>x[0]==='budget'),['draft','人工审核入口','生成待审草稿']];
+const orchestrator={run:null,canResume:false,scenario:'normal',mode:'mock',busy:false,error:'',watch:0,ids:[]};
+try{
+ const ids=JSON.parse(localStorage.getItem('adpilot-step14-runs')||'[]');
+ if(Array.isArray(ids))orchestrator.ids=ids.filter(id=>typeof id==='string').slice(0,20);
+}catch{}
+function rememberWorkflow(id){
+ orchestrator.ids=[id,...orchestrator.ids.filter(x=>x!==id)].slice(0,20);
+ try{localStorage.setItem('adpilot-step14-runs',JSON.stringify(orchestrator.ids))}catch{}
+}
+const scopeFields=[['enterprise','企业'],['task','任务'],['platform','平台'],['account','账户'],['object','投放对象']];
+const contextKinds={report:'投放报表',business:'企业与任务资料',rule:'平台与企业硬规则',practice:'复盘与 Skills'};
+const contextStatuses={active:'当前有效',expired:'已过期 · 仅历史',future:'尚未生效'};
+const contextUI={
+ imported:null, pending:null, busy:false, message:'',
+ asOf:'2026-12-09', scope:{enterprise:'户外装备样例企业',task:'户外装备种草增长',platform:'小红书聚光',account:'聚光样例账户',object:'户外装备种草'}
+};
+const contextAnchor = ref => 'context-' + ref;
+function refLinks(refs,context){
+ return (refs||[]).map(ref=>{
+  const d=context.documents.find(d=>d.ref===ref.split('#')[0]);
+  return btn(esc((d?.title||ref)+' · '+(ref.includes('#')?ref.split('#')[1]:d?.version||'')),'context-ref',ref);
+ }).join('')
+}
+function budgetMoney(n,currency){
+ return n==null?'—':currency==='CNY'?money(n):esc(currency)+' '+Number(n).toFixed(2)
+}
+function contextPanel(c){
+ return section('本次上下文',
+ '<div class="grid">'+scopeFields.map(([k,label])=>atom(label,esc(c.scope[k]))).join('')+atom('评估日期',esc(c.asOf))+'</div>'+
+ '<p class="muted">已按范围排除 '+c.excludedCount+' 条。来源、版本与有效期随本次运行留存。</p>'+
+ c.blockers.map(b=>'<div class="card fail"><strong>'+esc(b.message)+'</strong><div class="actions">'+refLinks(b.refs,c)+'</div></div>').join('')+
+ c.warnings.map(w=>'<p class="card warn">'+esc(w)+'</p>').join('')+
+ Object.entries(contextKinds).map(([kind,label])=>{
+  const items=c.documents.filter(d=>d.kind===kind);
+  return '<section class="card"><h3>'+label+'</h3>'+ (items.length?items.map(d=>{
+   const title=esc(d.title+' · '+d.version), meta=esc(d.source+' · 更新 '+d.updatedAt+' · '+d.validFrom+' 至 '+(d.validThrough||'当前'));
+   const scope=Object.entries(d.scope).map(([k,v])=>esc((scopeFields.find(row=>row[0]===k)?.[1]||k)+' '+v)).join(' · ');
+   let contents;
+   if(kind==='report')contents=table(['原始行','日期','花费','点击','订单'],d.data.rows.map(r=>[
+    '<span id="'+esc(contextAnchor(d.ref+'#'+r.id))+'" tabindex="-1">'+esc(r.id)+'</span>',esc(r.date),budgetMoney(r.spend,d.data.currency),r.clicks,r.orders??'未提供'
+   ]));
+   else if(kind==='rule')contents='<p class="formula">'+(d.data.authority==='platform'?'平台':'企业')+' · '+(d.data.axis==='plan_daily'?'计划':'任务')+'日预算'+(d.data.bound==='min'?'下限 ':'上限 ')+budgetMoney(d.data.amount,d.data.currency)+'</p>';
+   else if(kind==='practice')contents='<p>'+esc(d.data.text)+'</p>';
+   else contents='<p>预算基线 '+budgetMoney(d.data.current,d.data.currency)+'；其余占用 '+budgetMoney(d.data.other,d.data.currency)+'；CPC 阈值 '+budgetMoney(d.data.threshold,d.data.currency)+'</p><p>'+esc(d.data.brand||'品牌资料未提供')+'</p>';
+   return '<article class="card" id="'+esc(contextAnchor(d.ref))+'"><div class="bar"><h3>'+title+'</h3>'+badge(contextStatuses[d.status]||d.status,d.status==='active'?'ok':'warn')+'</div><p class="muted">'+meta+'</p>'+
+    details('查看原始内容','<p>'+scope+'</p>'+contents)+'</article>';
+  }).join(''):'<p>本次范围暂无该类资料。</p>')+'</section>';
+ }).join(''))
+}
+function contextImportUI(){
+ const ui=contextUI;
+ return section('本地资料包',
+  '<p class="muted">下载示例后可按相同字段整理资料。确认导入会替换当前资料包，历史运行快照保留。单文件上限 128 KB。</p>'+
+  '<div class="actions">'+btn('下载 JSON 示例','context-template')+btn('检查资料包状态','context-status')+'<label>选择 JSON 文件 <input type="file" id="context-file" accept="application/json,.json"></label></div>'+
+  (ui.pending?'<p>待导入 '+ui.pending.length+' 条资料。</p>'+btn('确认替换本地资料包','context-import','',true):'')+
+  '<p role="status">'+esc(ui.message||(ui.imported==null?'':('当前本地资料 '+ui.imported+' 条。')))+'</p>')
+}
+async function contextRequest(action,body){
+ if(location.protocol==='file:')throw Error('请通过运行包的后端地址访问。');
+ const response=await fetch('/api/context/'+action,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+ const value=await response.json();
+ if(!response.ok)throw Error(value.message||workflowErrors[value.error]||'资料包请求失败。');
+ return value
+}
+async function contextAction(action){
+ const ui=contextUI;
+ if(ui.busy)return;
+ if(action==='import'&&!ui.pending)return;
+ ui.busy=true;
+ try{
+  if(action==='template'){
+   const sample=await contextRequest('sample');
+   const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(sample,null,2)],{type:'application/json'}));
+   link.href=url;link.download='AdPilot-Context-Sample.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   ui.message='已准备 JSON 资料示例。'
+  }else if(action==='import'){
+   const value=await contextRequest('import',{documents:ui.pending});
+   ui.imported=value.imported;ui.pending=null;ui.message='已导入 '+value.imported+' 条本地资料。'
+  }else{
+   const value=await contextRequest('status');
+   ui.imported=value.imported;ui.message='当前本地资料 '+value.imported+' 条。'
+  }
+ }catch(err){ui.message=err.message}
+ finally{ui.busy=false;if(page==='workflow')refreshWorkflowView()}
+}
+function showReference(ref){
+ const section=$(contextAnchor(ref.split('#')[0]));
+ if(!section)return;
+ const body=section.querySelector('details');
+ if(body)body.open=true;
+ const target=$(contextAnchor(ref))||section;target.scrollIntoView();target.focus?.()
+}
+
+function workflowHome(){
+ const ui=orchestrator,r=ui.run, nodes=r?workflowNodes.map(([id,name])=>{
+  const n=r.nodes[id];
+  const steps=n.attempts.length?table(['尝试','状态','耗时','结果'],n.attempts.map(a=>[a.number,workflowLabels[a.status]||a.status,a.elapsedMs==null?'—':a.elapsedMs+' ms',esc(workflowErrors[a.code]||a.code||'—')])):'<p>尚无执行记录。</p>';
+  return '<article class="card"><div class="bar"><h3>'+name+'</h3>'+badge(workflowLabels[n.status]||n.status,n.status==='blocked'||n.status==='failed'?'fail':n.status==='warning'?'warn':'')+'</div>'+
+   (n.warning?'<p>'+esc(n.warning)+'</p>':'')+
+   details('输入、输出和尝试记录','<div class="two"><div><h3>输入</h3><pre>'+esc(JSON.stringify(n.input,null,2))+'</pre></div><div><h3>输出</h3><pre>'+esc(JSON.stringify(n.output,null,2))+'</pre></div></div>'+steps)+'</article>'
+ }).join(''):'';
+ const b=r?.nodes.budget.output,s=r?.nodes.strategy.output, a=r?.nodes.analytics.output;
+ const linked=r&&state.orders.find(o=>current(o).run==='WF-'+r.id);
+ return hero('模型与业务规则联动','第 14 步 · 结构化建议与后端审批',btn('进入规则审批台','review-home','',true)+btn('返回 Agent 工作台','agents'))+
+ section('发起运行','<form data-form="workflow-start"><div class="grid">'+
+ selectField('验收场景','scenario',Object.entries(workflowMeta),ui.scenario)+
+ selectField('模型模式','mode',[['mock','本地策略（无需 Key）'],['live','真实 DeepSeek（仅内置正常样例）']],ui.mode)+
+ '</div><div '+(ui.scenario==='workspace'?'':'hidden')+' id="workflow-scope"><div class="grid">'+scopeFields.map(([k,label])=>field(label,k,contextUI.scope[k])).join('')+field('评估日期','asOf',contextUI.asOf,'date')+'</div></div><p class="muted">本地资料包仅在后端确定性运行。真实模型只使用内置案例。</p><button type="submit" class="primary"'+(ui.busy?' disabled':'')+'>启动编排</button></form>'+
+ (ui.ids.length?'<label>查看历史运行 <select id="workflow-history"><option value="">选择运行记录</option>'+ui.ids.map(id=>opt(id,id,r?.id)).join('')+'</select></label>':'')+
+ (ui.error?'<p role="status">'+esc(ui.error)+'</p>':''))+contextImportUI()+
+ (r?section('运行状态',badge(workflowLabels[r.status]||r.status)+' · '+esc(workflowMeta[r.scenario])+' · '+esc(r.mode==='live'?'真实模型策略节点':'样例回放')+
+  (r.failure?'<p>'+esc(workflowErrors[r.failure]||r.failure)+'</p>':'')+
+  (ui.canResume?btn('从失败节点恢复','workflow-resume',r.id,true):'')+
+  section('节点与证据','<p><strong>Supervisor</strong> → <strong>Analytics ∥ Audience</strong> → <strong>Strategy</strong> → <strong>字段与权限校验</strong> → <strong>Budget</strong> → <strong>人工审核入口</strong></p><div class="grid">'+nodes+'</div>')+
+  (r.nodes.validation?.output?.issues?.length?section('硬拦截明细',issueTable(r.nodes.validation.output.issues)):'')+
+  (r.context?contextPanel(r.context):'')+
+  (a?section('数据依据',table(['日报日期','CPC 公式','阈值','原始行'],a.rows.map(x=>[esc(x.date),esc(x.formula),budgetMoney(a.threshold,r.context?.documents.find(d=>d.ref===r.context.task)?.data.currency),r.context?refLinks([x.citation],r.context):'—']))):'')+
+  (s?section('策略方案','<div class="grid">'+[['观测事实','observation'],['原因假设','hypothesis'],['优化动作','recommendation'],['素材建议','creative'],['监控条件','verification']].map(([label,key])=>'<div class="card"><h3>'+label+'</h3><p>'+esc(s[key])+'</p></div>').join('')+'</div>'):'')+
+  (s?.references&&r.context?section('方案引用','<div class="actions">'+refLinks(s.references,r.context)+'</div>'):'')+
+  (b?section('预算试算','<p class="formula">'+esc(b.formula)+'</p>'+table(['规则来源','范围','限制','实际','结论'],b.checks.map(k=>{
+    const unit=r.context.documents.find(d=>d.ref===k.ref).data.currency;
+    return [refLinks([k.ref],r.context),k.axis==='task_daily'?'任务日预算':'计划日预算',(k.bound==='max'?'上限 ':'下限 ')+budgetMoney(k.limit,unit),budgetMoney(k.actual,unit),k.skipped?'暂停释放占用':k.passed?badge('通过','ok'):badge('拦截 · 差 '+budgetMoney(k.difference,unit),'fail')];
+  }))):'')+
+  (r.status==='ready'?section('人工审核入口',r.scenario==='workspace'?'<p>本地资料包已形成试算草稿。规则审批台接收内置样例。</p>':'<p>后端将按服务端台账复核前值、权限和规则；送审不会改动当前预算。</p><div class="actions">'+btn('提交待审核草稿','workflow-submit',r.id,true)+btn('查看规则审批台','review-home')+'</div>'):'')):'')
+}
+async function workflowJSON(path,body){
+ if(location.protocol==='file:')throw Error('请启动运行包内的 AdPilot 后端，并通过启动地址访问。');
+ const opts=body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'};
+ const res=await fetch('/api/workflow/'+path,opts);
+ const value=await res.json();
+ if(!res.ok)throw Error(value.message||workflowErrors[value.error]||'编排服务返回错误。');
+ return value;
+}
+async function workflowPoll(id,watch){
+ try{
+  const value=await workflowJSON(id);
+  if(watch!==orchestrator.watch)return;
+  orchestrator.run=value.run;orchestrator.canResume=value.canResume;
+  orchestrator.busy=value.run.status==='running';
+  if(page==='workflow')refreshWorkflowView();
+  if(orchestrator.busy)setTimeout(()=>workflowPoll(id,watch),650);
+ }catch(err){
+  if(watch!==orchestrator.watch)return;
+  orchestrator.busy=false;orchestrator.error=err.message;
+  if(page==='workflow')refreshWorkflowView()
+ }
+}
+function refreshWorkflowView(){
+ const expanded=Array.from(view.querySelectorAll?.('details[open]')||[]).map(el=>el.closest('article')?.querySelector('h3')?.textContent);
+ const top=window.scrollY||0;
+ render();
+ for(const el of Array.from(view.querySelectorAll?.('article details')||[]))if(expanded.includes(el.closest('article')?.querySelector('h3')?.textContent))el.open=true;
+ if(top)window.scrollTo(0,top)
+}
+async function workflowAction(action,body){
+ const w=orchestrator;if(w.busy)return;
+ const watch=++w.watch;w.busy=true;w.error='';w.canResume=false;
+ if(page==='workflow')refreshWorkflowView();
+ try{
+  const result=await workflowJSON(action,body);
+  if(watch!==w.watch)return;
+  rememberWorkflow(result.run.id);w.run=result.run;
+  return workflowPoll(result.run.id,watch)
+ }catch(err){
+  if(watch!==w.watch)return;
+  w.error=err.message;w.busy=false;
+  if(page==='workflow')refreshWorkflowView()
+ }
+}
+async function workflowSubmit(id){
+ if(orchestrator.busy)return;
+ return updateReview('submit','',{runId:id})
+}
+const businessActions={budget:'调预算',pause:'暂停',resume:'恢复'};
+const reviewLabels={pending:'待审批',approved:'已批准',executed:'已模拟执行',pending_verification:'待核验',execution_failed:'执行失败'};
+const reviewUI={actor:'operator',list:[],item:null,ledger:null,busy:false,error:''};
+Object.assign(workflowErrors,{
+ PROPOSAL_BLOCKED:'后端已拦截这条建议。', BASELINE_CHANGED:'当前预算或投放状态已变化，请重新运行或修订。',
+ ALREADY_SUBMITTED:'该运行已送审，请查看规则审批台。', VERSION_MISMATCH:'这是旧版本，请重新核对当前版本。',
+ DEMO_PERMISSION_DENIED:'当前样例角色没有这项权限。', DEMO_SCOPE_DENIED:'此审批台只接收内置样例范围。',
+ LIVE_EXECUTION_DISABLED:'真实平台写入保持关闭。',OBJECT_RECONCILIATION_REQUIRED:'该对象已有待核验操作，请先完成回读。',
+ DECISION_DENIED:'当前版本尚不允许此操作，先查看审批状态。', FIELD_VALUE:'请检查输入值。'
+});
+function issueTable(issues){
+ return table(['字段','规则代码','拦截依据'],issues.map(x=>[esc(x.field),esc(x.code),esc(x.message)]))
+}
+async function businessRequest(path,body){
+ if(location.protocol==='file:')throw Error('请通过后端启动地址运行。');
+ const res=await fetch('/api/business/'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+ const v=await res.json();
+ if(!res.ok){
+  const err=Error(workflowErrors[v.error]||'审批服务返回错误。');err.issues=v.issues;err.detail=v;throw err
+ }
+ return v
+}
+const writeUI={mode:'demo',platform:'ocean',action:'pause',accountId:'',objectId:'',target:'600',delta:'100',limit:'650',data:null,selected:'',busy:false,message:''};
+const writeLabels={draft:'待批准',approved:'模拟已批准',blocked:'执行前拦截',pending:'待核验',
+ confirmed:'回读已确认',rejected:'模拟平台拒绝',live_blocked:'真实写入关闭'};
+const writeCases=[['normal','正常回读'],['permission','权限失效'],['drift','执行前值变化'],
+ ['timeout','提交超时'],['mismatch','回读暂不匹配'],['rejected','平台拒绝']];
+const writeErrors={
+ WRITE_INVALID_REQUEST:'请求结构不符合本步逐笔校验规则。',WRITE_INVALID_ID:'请填写平台的完整数字 ID。',
+ WRITE_PERMISSION_DENIED:'当前账户缺少所需的操作授权。',WRITE_PERMISSION_UNVERIFIED:'当前可用证据不足以核验该动作的写入权限。',
+ WRITE_SNAPSHOT_REQUIRED:'请取得账户对应对象的只读回查结果。',WRITE_LIVE_DISABLED:'真实写入关闭，支持只读检查。',
+ WRITE_OBJECT_SCOPE:'返回对象或账户与申请单不匹配。',WRITE_OBJECT_MISSING:'指定账户下未返回该对象。',
+ WRITE_READ_SHAPE:'平台返回结构需要进一步核对。',WRITE_OBJECT_TYPE:'对象类型或操作状态超出本步支持范围。',
+ WRITE_BUDGET_PROFILE:'日预算模式、预算归属或排期配置未核实。',WRITE_BUDGET_RANGE:'金额或预算上限超出支持范围。',
+ WRITE_LIMIT_EXCEEDED:'单笔变动额或目标日预算超出已填写上限。',WRITE_NO_CHANGE:'目标预算与当前预算一致。',
+ WRITE_STATE_MISMATCH:'对象当前状态不适用这个动作。',WRITE_BASELINE_CHANGED:'执行前平台值已变化，请新建准入单并重新确认。',
+ WRITE_GATE_BLOCKED:'当前状态未满足批准或执行条件。',WRITE_VERSION_CHANGED:'审批版本已变化。',
+ WRITE_ACTOR_DENIED:'本步模拟批准和执行需使用样例主管身份。',WRITE_OBJECT_PENDING:'该对象有操作待核验。',
+ WRITE_NOT_FOUND:'未找到该准入单。',WRITE_READ_FAILED:'只读回查未完成。'};
+const writeMessage=code=>writeErrors[code]||adsText(code);
+const centMoney=value=>value==null?'—':money(value/100);
+const writeStatus=value=>value==='active'?'启用':value==='paused'?'暂停':'—';
+function writeTicketDetail(ticket){
+ const {spec,baseline,observed,readback,preview,approval}=ticket;
+ const target=spec.action==='budget'?centMoney(spec.targetCents):spec.action==='pause'?'暂停':'启用';
+ const display=s=>spec.action==='budget'?centMoney(s?.budgetCents):writeStatus(s?.state);
+ const permission={simulated:'样例授权',declared:'平台声明 · 待核验',denied:'缺少范围',unknown:'待核验'}[ticket.permission];
+ const action=ticket.state==='draft'&&!ticket.blockers.length?btn('样例主管批准','write-approve',ticket.id,true):
+  ticket.state==='approved'?'<form class="actions" data-form="write-execute" data-id="'+esc(ticket.id)+'">'+
+  selectField('模拟响应','scenario',writeCases,'normal')+'<button type="submit" class="primary">模拟提交</button></form>':
+  ticket.state==='pending'?btn('只读核验','write-reconcile',ticket.id,true):'';
+ const detailsList=[
+  ['平台',reportPlatform[spec.platform]],['广告主 ID',spec.accountId],['对象 ID',spec.objectId],['动作',businessActions[spec.action]],
+  ['审批版本','v'+ticket.version],['权限',permission],['审批前值',display(baseline)],['执行前回查',display(observed)],
+  ['拟执行目标',target],['执行后回读',display(readback)],['执行编号',ticket.executionId||'—'],['提交次数',ticket.submissions],
+  ['审批时间',approval?adsDate(approval.approvedAt):'—'],['最近回读',adsDate(ticket.checkedAt)],['平台回执',({accepted:'已受理',rejected:'已拒绝',unknown:'待核验'})[ticket.receipt]||'—']
+ ];
+ const reference=observed||baseline;
+ const math=spec.action==='budget'?'<p class="formula">单笔允许变动 '+centMoney(spec.maxDeltaCents)+' · 目标日预算上限 '+centMoney(spec.maxDailyCents)+
+  (reference?.budgetCents==null?'':' · 变动额 = |'+target+' − '+centMoney(reference.budgetCents)+'| = '+centMoney(Math.abs(spec.targetCents-reference.budgetCents)))+'</p>':'';
+ const blockers=[ticket.readError,...ticket.blockers].filter(Boolean);
+ return section('准入单详情 '+badge(writeLabels[ticket.state]),
+  '<div class="grid">'+detailsList.map(([key,value])=>atom(key,esc(value))).join('')+'</div>'+math+
+  (blockers.length?'<ul>'+blockers.map(code=>'<li>'+esc(writeMessage(code))+'</li>').join('')+'</ul>':'')+
+  (preview?details('查看请求预览','<p><code>'+esc(preview.method+' '+preview.path)+'</code></p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(preview.body)+'</pre>'):'')+
+  (writeUI.busy?'':action)+details('审批与核验记录',table(['时间（北京时间）','操作'],ticket.audit.map(event=>[esc(adsDate(event.time)),esc(event.action)]))));
+}
+function writePage(){
+ const ui=writeUI,fixture=ui.data?.fixtures[ui.platform],ticket=ui.data?.tickets.find(row=>row.id===ui.selected);
+ const budget=ui.action==='budget';
+ return hero('真实写入联调准入','逐笔核对广告主、对象、动作和预算限制',btn('返回审批中心','approval')+btn('广告账户连接','connections'))+
+  section('新建逐笔准入单','<p>'+badge('真实写入关闭')+'</p><form data-form="write-draft"><div class="grid">'+
+   selectField('接入方式','mode',[['demo','模拟联调'],['live','真实对象只读检查']],ui.mode)+
+   selectField('平台','platform',Object.entries(reportPlatform),ui.platform)+
+   selectField('动作','action',Object.entries(businessActions),ui.action)+
+   field('广告主 ID','accountId',ui.mode==='demo'?fixture?.accountId:ui.accountId,'text','required inputmode="numeric" '+(ui.mode==='demo'?'readonly':''))+
+   field('对象 ID','objectId',ui.mode==='demo'?fixture?.objectId:ui.objectId,'text','required inputmode="numeric" '+(ui.mode==='demo'?'readonly':''))+
+   (budget?field('目标日预算（元）','target',ui.target,'number','required min=".01" step=".01"')+
+    field('单笔变动上限（元）','delta',ui.delta,'number','required min=".01" step=".01"')+
+    field('目标日预算上限（元）','limit',ui.limit,'number','required min=".01" step=".01"'):'')+
+   '</div><p><button type="submit" class="primary"'+(ui.busy||!ui.data?' disabled':'')+'>生成准入单</button></p></form>'+
+   (ui.message?'<p role="status">'+esc(ui.message)+'</p>':'')+(ui.busy?'<p role="status">正在处理…</p>':''))+
+   (ticket?writeTicketDetail(ticket):'')+
+   section('联调记录',ui.data?.tickets.length?table(['平台','对象 ID','动作','状态','详情'],ui.data.tickets.map(row=>[
+    reportPlatform[row.spec.platform],esc(row.spec.objectId),businessActions[row.spec.action],writeLabels[row.state],
+    btn('查看准入单','write-open',row.id)])):'<p>暂无准入单。</p>');
+}
+async function writeRequest(path,body){
+ const response=await fetch('/api/ads/write-'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+ const payload=await response.json();
+ if(!response.ok)throw Error(writeMessage(payload.error));
+ return payload;
+}
+async function writeAction(action,body){
+ const ui=writeUI;
+ if(ui.busy)return;
+ ui.busy=true;ui.message='';render();
+ try{
+  if(action!=='plans'){const {ticket}=await writeRequest(action,body);ui.selected=ticket.id}
+  ui.data=await writeRequest('plans');
+ }catch(error){ui.message=error instanceof SyntaxError?'请通过 AdPilot 本地服务打开。':error.message}
+ finally{ui.busy=false;if(page==='write-preflight')render()}
+}
+function writeDecision(operation,id,scenario){
+ const ticket=writeUI.data?.tickets.find(row=>row.id===id);
+ if(!ticket)return;
+ return writeAction(operation,{id,version:ticket.version,actor:'reviewer',...(operation==='execute'?{scenario}:{})});
+}
+function readWriteForm(form){
+ const data=new FormData(form),get=key=>String(data.get(key)||'').trim();
+ for(const key of ['mode','platform','action','accountId','objectId'])writeUI[key]=get(key);
+ for(const key of ['target','delta','limit'])if(data.has(key))writeUI[key]=get(key);
+ return {mode:writeUI.mode,platform:writeUI.platform,action:writeUI.action,accountId:writeUI.accountId,objectId:writeUI.objectId};
+}
+
+function reviewPage(){
+ const ui=reviewUI,i=ui.item,v=i?.versions[i.versions.length-1],l=ui.ledger;
+ const roleOptions=[['operator','样例投手'],['reviewer','样例主管'],['viewer','样例只读用户']];
+ const ledgers=i&&l?{[i.scope.platform]:l}:ui.ledgers;
+ const status=ledgers?table(['模拟平台','投放状态','计划预算','其他任务占用'],Object.entries(ledgers).map(([platform,row])=>[
+  esc(platform),row.state==='active'?'投放中':'已暂停',money(row.current),money(row.other)
+ ])):'';
+ return hero('规则审批台','后端保留校验结果、审批版本和模拟回查',btn('返回多 Agent 编排','workflow'))+
+ section('样例角色与台账','<div class="bar"><label>模拟身份 <select id="review-role">'+roleOptions.map(([k,t])=>opt(k,t,ui.actor)).join('')+'</select></label>'+btn('刷新记录','review-home')+'</div>'+status+
+ '<p class="muted">身份仅用于样例演练。审批与执行均记录服务端版本，平台不会收到写入。</p>'+
+ (ui.error?'<p class="card fail">'+esc(ui.error)+'</p>':'')+(ui.issues?.length?issueTable(ui.issues):''))+
+ (i&&v?reviewDetail(i,v):section('审批单记录',ui.list.length?table(['审批单','平台','当前版本','动作','状态','详情'],ui.list.map(x=>[
+  esc(x.id),esc(x.platform),'v'+x.version,businessActions[x.action],badge(reviewLabels[x.state]),btn('查看审批详情','review-item',x.id)
+ ])):'<p>暂无审批单。先从已通过后端校验的编排运行提交。</p>'))
+}
+const executionScenes=[
+ ['normal','正常回读'],['drift','执行前预算变化'],['budget_pressure','其他任务占用增加 · 预算超限'],['permission_denied','账户操作权限失效'],
+ ['timeout_applied','提交超时 · 平台已生效'],['timeout_rejected','提交超时 · 平台拒绝'],
+ ['readback_mismatch','平台已受理 · 回读未匹配']
+];
+const executionStatus={blocked:'执行前拦截',pending:'待核验',confirmed:'模拟回读已确认',failed:'模拟平台拒绝'};
+const executionReasons={BASELINE_CHANGED:'平台前值或其他任务占用已变化，需要重新确认审批基线。',
+ DEMO_PERMISSION_DENIED:'模拟账户的操作权限检查未通过。',PROPOSAL_BLOCKED:'预算或业务规则未通过复核。',
+ RESULT_UNKNOWN:'平台提交结果待核验，可查询回执和当前值。',READBACK_MISMATCH:'平台已受理，回读值暂未匹配审批目标。',
+ PLATFORM_REJECTED:'模拟平台返回拒绝结果，可更新版本后重新送审。'};
+function executionPanel(item,version,history=false){
+ const p=version.proposal,b=version.gate.budget,e=version.execution,budget=p.action==='budget',isSupervisor=!history&&reviewUI.actor==='reviewer';
+ const stateLabel=value=>value==='active'?'投放中':value==='paused'?'已暂停':'—';
+ const show=snapshot=>!snapshot?'—':budget?money(snapshot.current):stateLabel(snapshot.state);
+ const expected={current:b.after,state:b.afterState};
+ const baseline=version.baseline??{current:b.before,state:b.beforeState};
+ const actual=e?.platformBefore||reviewUI.ledger;
+ const change=(cents(b.after)-cents(b.before))/100;
+ const delta=(change>0?'+':change<0?'−':'')+money(Math.abs(change));
+ const rate=b.before?((change/b.before)*100).toFixed(2)+'%':'—';
+ const budgetFormula=budget?'<p class="formula">金额差 = '+money(b.after)+' − '+money(b.before)+' = '+delta+
+  '。变动比例 = '+delta+' ÷ '+money(b.before)+' × 100% = '+rate+'。</p>':'';
+ const receipt=e?.receipt?.status;
+ const label=receipt==='accepted'?'模拟平台已受理':receipt==='rejected'?'模拟平台已拒绝':'—';
+ const fields='<div class="grid">'+atom('审批版本','v'+version.version)+atom('审批前值',show(baseline))+
+  atom(e?'执行前平台值':'当前模拟台账值',show(actual))+atom('审批目标值',show(expected))+
+  atom('平台回读值',show(e?.observed))+atom('执行结果',esc(e?executionStatus[e.state]:reviewLabels[version.state]))+
+  (e?atom('执行编号',esc(e.id))+atom('提交次数',String(e.submissions))+atom('平台回执',label)+
+   atom('最近回读',esc(adsDate(e.checkedAt))):'')+'</div>';
+ const limits=budget&&b.checks.length?table(['预算限制','审批时核算值','执行时复核值'],b.checks.map(check=>{
+  const updated=e?.checks?.find(x=>x.ref===check.ref);
+  return [(check.axis==='task_daily'?'任务':'计划')+(check.bound==='max'?'上限 ':'下限 ')+money(check.limit),
+   money(check.actual),updated?money(updated.actual)+' · '+(updated.passed?'通过':'拦截'):'—'];
+ })):'';
+ const action=isSupervisor&&version.state==='approved'?'<form class="actions" data-form="review-execution" data-id="'+esc(item.id)+'">'+
+  selectField('模拟执行场景','scenario',executionScenes,'normal')+
+  '<button type="submit" class="primary">提交模拟执行</button></form>':
+  isSupervisor&&version.state==='pending_verification'?btn('回读核验','review-reconcile',item.id,true):'';
+ return section('模拟执行与回读',fields+budgetFormula+limits+(e?.reason?'<p role="status">'+esc(executionReasons[e.reason]||e.reason)+'</p>':'')+action);
+}
+
+function reviewDetail(i,v){
+ const p=v.proposal,b=v.gate.budget,c=i.context;
+ const selectedActor=reviewUI.actor;
+ return section('审批 '+esc(i.id)+' · v'+v.version, badge(reviewLabels[v.state])+
+ '<div class="grid">'+atom('平台与账户',esc(p.platform+' · '+p.account))+atom('投放对象',esc(p.object))+atom('动作',businessActions[p.action])+
+ atom('变更前 → 变更后',p.action==='budget'?money(b.before)+' → '+money(b.after):esc(b.beforeState+' → '+b.afterState))+'</div>'+
+ '<p>'+esc(p.reason)+'</p><p>验证方法：'+esc(p.verification)+'</p><div class="actions">'+btn('查看原始运行','workflow-open',i.runId)+
+ (selectedActor==='reviewer'&&v.state==='pending'?btn('批准当前版本','review-approve',i.id,true):'')+
+ '</div>')+executionPanel(i,v)+
+ section('原始数据',table(['原始日报','花费','点击','来源'],i.evaluation.rows.map(r=>[esc(r.date),money(r.spend),r.clicks,refLinks([r.citation],c)])))+
+ section('程序计算','<p class="formula">'+esc(b.formula)+'</p>'+
+ table(['CPC 报表行','复算','阈值'],i.evaluation.rows.map(r=>[esc(r.date),esc(r.formula),money(i.evaluation.threshold)]))+
+ table(['规则版本','限制','核算值','结论'],b.checks.map(x=>[
+ refLinks([x.ref],c),(x.axis==='task_daily'?'任务':'计划')+(x.bound==='max'?'上限 ':'下限 ')+money(x.limit),money(x.actual),
+ x.skipped?'暂停释放占用':badge(x.passed?'通过':'拦截',x.passed?'ok':'fail')
+ ])))+
+ section('模型判断','<p>'+esc(i.modelJudgment.source)+' · '+esc(i.modelJudgment.model||'样例策略')+'</p>'+
+ '<div class="grid">'+[['观测表述','observation'],['原因假设','hypothesis'],['建议','recommendation'],['验证','verification']].map(([label,key])=>atom(label,esc(i.modelJudgment[key]))).join('')+'</div>')+
+ (selectedActor==='operator'&&!['executed','pending_verification'].includes(v.state)?section('提报新版本',
+ '<form data-form="review-revise" data-id="'+esc(i.id)+'"><div class="grid">'+(p.action==='budget'?field('新目标预算（元）','targetValue',p.targetValue,'number','required min=".01" step=".01"'):'')+
+ field('修改理由','reason','','text','required maxlength="1000"')+'</div><p><button type="submit" class="primary">重新校验并送审</button></p></form>'):'')+
+ section('版本与审批记录',table(['版本','动作与目标','该版本状态'],i.versions.map(x=>[
+ 'v'+x.version,businessActions[x.proposal.action]+' · '+esc(x.proposal.targetValue===x.gate.budget.after?money(x.proposal.targetValue):x.proposal.targetValue),
+ x===v?badge(reviewLabels[x.state]):esc(reviewLabels[x.state]+' · 历史版本')
+ ]))+table(['时间','用户','操作','版本','执行编号'],i.audit.map(x=>[esc(adsDate(x.at)),esc(x.actor),esc(x.kind),'v'+x.version,esc(x.executionId||'—')]))+
+ i.versions.filter(x=>x!==v&&x.execution).map(x=>details('查看 v'+x.version+' 执行记录',executionPanel(i,x,true))).join(''))+
+ contextPanel(c)
+}
+async function updateReview(action,id='',payload={}){
+ const ui=reviewUI;
+ if(ui.busy)return;
+ ui.busy=true;ui.error='';ui.issues=[];
+ try{
+  if(action==='home'){
+   const result=await businessRequest('review');ui.list=result.requests;ui.ledgers=result.ledgers;ui.ledger=result.ledger;ui.item=null;go('business-review')
+  }else{
+   const command=action==='item'?'review/'+encodeURIComponent(id):action;
+   const result=await businessRequest(command,action==='item'?null:{actor:ui.actor,...payload});
+   ui.item=result.item;ui.ledger=result.ledger;go('business-review')
+  }
+ }catch(err){
+  ui.error=err.message;ui.issues=err.issues;
+  if(err.detail?.item){ui.item=err.detail.item;ui.ledger=err.detail.ledger;}
+  if(page==='workflow')tell(err.message,'warn');else render()
+ }finally{ui.busy=false}
+}
+
+const adsUI={rows:[],mode:'demo',busy:false,message:''};
+const adsModes=[['demo','模拟连接'],['live','真实连接']];
+const adsScenes=[['normal','正常授权'],['readonly','报表权限不足'],['expiring','令牌即将到期'],['revoked','账户授权已撤销']];
+const adsStates={needs_config:'待配置',unconnected:'未连接',authorized:'授权已返回',needs_selection:'待选择账户',no_accounts:'无可连接账户',
+ connected:'已验证账户读取',expired:'访问令牌已过期',reauthorize:'需重新授权',verify_failed:'部分检查未通过',
+ verified:'检查通过',unchecked:'待核验',declared:'平台已返回授权范围',not_declared:'平台未返回投放管理范围',denied:'权限不足',failed:'检查失败'};
+const adsErrors={ADS_CONFIG_REQUIRED:'请先在服务端配置该平台的接入参数。',
+ ADS_CALLBACK_ORIGIN:'请使用与回调地址相同的站点打开连接页。',ADS_AUTHORIZATION_CANCELLED:'本次授权已取消。',
+ ADS_TOKEN_INVALID:'平台令牌已失效，请重新授权。',ADS_REAUTHORIZE:'需要在平台重新授权。',ADS_ACCOUNT_NOT_AUTHORIZED:'该账户已不可选，请重新检查授权范围。',
+ ADS_PERMISSION_DENIED:'平台拒绝了这项读取请求。',ADS_SCOPE_MISMATCH:'授权对应的业务平台不匹配。',
+ ADS_RATE_LIMIT:'触发平台频控，请稍后重新检查。',ADS_CONTRACT_ERROR:'返回结构与已实现的接口契约不一致。',
+ ADS_STORAGE_ERROR:'无法读取或保存连接凭据，请检查本地密钥和运行目录。',ADS_PROVIDER_REJECTED:'平台拒绝了请求。',
+ ADS_NETWORK_ERROR:'平台接口连接失败。',ADS_TIMEOUT:'平台接口响应超时。',ADS_UPSTREAM_UNAVAILABLE:'平台接口暂不可用。'};
+const adsText=code=>adsErrors[code]||'请求未完成，请刷新连接状态后重试。';
+function adsDate(value){
+ return value?new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'—'
+}
+function adsConnectionCard(row){
+ const key=row.id+'|'+row.mode;
+ const canCheck=['authorized','connected','needs_selection','no_accounts','verify_failed','expired'].includes(row.state);
+ const eligible=row.accounts.filter(x=>x.direct);
+ const isDemo=row.mode==='demo';
+ const permissions=[['account','账户读取'],['report',row.id==='ocean'?'报表配置读取':'产品种草报表读取'],
+  ['pause','暂停'],['resume','恢复'],['budget','调预算']];
+ const select=canCheck&&eligible.length?'<form class="actions" data-form="ads-select" data-id="'+key+'">'+
+   selectField('已授权账户','account',eligible.map(a=>[a.id,a.name+' · '+a.id]),row.selected||eligible[0].id)+
+   '<button class="primary" type="submit"'+(adsUI.busy?' disabled':'')+'>选择账户并检查</button></form>':'';
+ const demo=isDemo?'<form class="actions" data-form="ads-demo" data-id="'+key+'">'+selectField('模拟场景','scenario',adsScenes,'normal')+
+   '<button class="primary" type="submit"'+(adsUI.busy?' disabled':'')+'>载入场景</button></form>':'';
+ const handle=(label,action,primary=false)=>adsUI.busy?'':btn(label,'adconn-'+action,key,primary);
+ const auth=!isDemo&&!row.missing.length?handle(row.state==='unconnected'?'前往平台授权':'重新授权','begin',true):'';
+ const entry=demo+'<div class="actions">'+auth+(canCheck?handle('重新检查权限','check')+handle('续期并复核','renew'):'')+
+  (!row.missing.length&&row.state!=='unconnected'?handle('断开本地连接','disconnect'):'')+'</div>'+select;
+ return section(esc(row.title),
+  '<p>'+badge(adsStates[row.state]||row.state,row.state==='connected'?'ok':'')+' '+badge(isDemo?'模拟数据':'真实平台')+'</p>'+
+  (row.missing.length?'<p class="muted">服务端还有以下配置待填写。</p><p><code>'+row.missing.map(esc).join(' · ')+'</code></p>':'')+
+  (row.error?'<p role="status">'+esc(adsText(row.error.error))+(row.error.providerCode?'（代码 '+esc(row.error.providerCode)+'）':'')+'</p>':'')+entry+
+  (row.accounts.some(x=>!x.direct)?'<p class="muted">授权列表中含代理商或管理账户，本步仅可选择直连广告主。</p>':'')+
+  '<div class="grid stats">'+atom('已选账户',esc(row.selected||'—'))+atom('访问令牌到期（北京时间）',esc(adsDate(row.expiresAt)))+
+  atom('续期令牌到期（北京时间）',esc(adsDate(row.refreshExpiresAt)))+atom('最近检查（北京时间）',esc(adsDate(row.checkedAt)))+'</div>'+
+  table(['能力','检查结果','依据'],permissions.map(([k,label])=>{
+   const item=row.permissions[k],write=['pause','resume','budget'].includes(k);
+   const detail=item.detail?.startsWith('ADS_')?adsText(item.detail):item.detail;
+   return [label,badge(adsStates[item.state],item.state==='verified'?'ok':item.state==='denied'?'fail':''),
+    write?'执行关闭 · 待实测':esc(detail||'—')+(item.providerCode?'（代码 '+esc(item.providerCode)+'）':'')]
+  })))
+}
+function adsConnections(){
+ const rows=adsUI.rows.filter(r=>r.mode===adsUI.mode);
+ return hero('广告账户连接','巨量营销升级版与聚光产品种草 · 账户验证与权限检查',btn('刷新连接状态','adconn-refresh'))+
+  section('连接方式','<label class="field">连接方式<select id="ads-mode">'+adsModes.map(([id,label])=>opt(id,label,adsUI.mode)).join('')+'</select></label>'+
+  (adsUI.message?'<p role="status">'+esc(adsUI.message)+'</p>':'')+
+  (adsUI.busy?'<p role="status">正在处理连接请求…</p>':'')+
+  (!rows.length&&!adsUI.busy&&!adsUI.message?'<p class="muted">请通过 AdPilot 本地服务打开工作台。</p>':''))+
+  rows.map(adsConnectionCard).join('')
+}
+async function adsFetch(path,body){
+ const response=await fetch('/api/ads/'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+ const data=await response.json();
+ if(!response.ok)throw Error(adsText(data.error));
+ return data
+}
+async function adsAction(action,key='',extra={}){
+ if(adsUI.busy)return;
+ adsUI.busy=true;
+ if(action!=='refresh')adsUI.message='';
+ if(page==='connections')render();
+ try{
+  const [id,mode]=key.split('|');
+  if(action==='refresh')adsUI.rows=(await adsFetch('status')).connections;
+  else if(action==='begin'){
+   const {url}=await adsFetch('begin',{id});
+   window.location.assign(url);
+  }else{
+   const {connection}=await adsFetch(action,{id,mode,...extra});
+   adsUI.rows=adsUI.rows.map(row=>row.id===id&&row.mode===mode?connection:row);
+   if(action==='disconnect')adsUI.message='已断开本地连接。';
+  }
+ }catch(error){adsUI.message=error instanceof SyntaxError?'无法读取连接状态，请通过 AdPilot 本地服务打开。':error.message}
+ finally{adsUI.busy=false;if(page==='connections')render()}
+}
+
+function settings(){
+ return hero('系统管理','V1.0 样例工作区与角色设置')+
+ section('身份与审批规则','<div class="actions"><label>主管身份 <select id="persona">'+opt('distinct','周主管（不同提交人）',state.persona)+opt('self','林投手（兼任主管）',state.persona)+'</select></label><label><input id="strict" type="checkbox" '+(state.strict?'checked':'')+'> 提交人与审批人必须不同</label></div>')+
+ section('样例广告账户',table(['平台','账户','状态','账户日预算限制'],Object.entries(objects).map(([k,o])=>[platformNames[k],esc(o.account),badge(state.connections[k]),money(1000)])))+
+ section('版本配置','<p>第 11 步接入 DeepSeek 真实连接测试和独立样例诊断。</p>'+btn('模型配置与接入','model','',true))
+}
+function render(){
+ const group={task:'tasks','task-form':'tasks',ad:'ads','ad-form':'ads',assets:'ads',asset:'ads','asset-form':'ads',alert:'data',experiments:'data','exp-form':'data',exp:'data','order-detail':'approval',audit:'approval',matrix:'approval',run:'agents',knowledge:'agents',eval:'agents','eval-node':'agents',model:'settings',workflow:'agents','business-review':'approval','write-preflight':'approval'};
+ $('app-nav').innerHTML=nav.map(([k,title])=>'<button data-action="'+k+'"'+((group[page]||page)===k?' aria-current="page"':'')+'>'+title+'</button>').join('');
+ caseSelect.innerHTML=cases.map(([k,t])=>opt(k,t,state.key)).join('');roleSelect.value=state.role;
+ const t=taskBy(selected),o=state.objects[selected],a=assetBy(selected),order=orderBy(selected),run=runBy(selected),x=expBy(selected);
+ const presenters={home:overview,tasks:taskList,task:()=>t?taskView(t):taskList(),'task-form':()=>taskEdit(t),ads,ad:()=>o?adView(selected):ads(),'ad-form':()=>adEdit(selected),assets:assetList,asset:()=>a?assetView(a):assetList(),'asset-form':()=>assetEdit(a),data:dataPage,alert:()=>alertView(selected),approval:approvalPage,'order-detail':()=>order?orderView(order):approvalPage(),audit:()=>order?auditPage(order):approvalPage(),matrix:matrixPage,agents:agentsView,run:()=>run?runView(run):agentsView(),knowledge:knowledgePage,eval:evalPage,'eval-node':evalNodePage,experiments,'exp-form':()=>experimentForm(state.rules.find(r=>r.id===selected)),exp:()=>x?expView(x):experiments(),settings,connections:adsConnections,model:modelInternals,workflow:workflowHome,'business-review':reviewPage,'write-preflight':writePage};
+ view.innerHTML=(presenters[page]||overview)();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b)return;
+ const a=b.dataset.action,k=b.dataset.id;
+ if(a==='sync-refresh'){reportSync.error='';return refreshSync()}
+ if(a==='sync-example')return loadSyncConflictExample();
+ if(a==='sync-retry')return triggerSync(k);
+ if(a==='sync-platform'||a==='sync-manual')return decideSync(k,a.slice(5));
+ if(a==='connections'){go('connections');return adsAction('refresh')}
+ if(a.startsWith('adconn-'))return adsAction(a.slice(7),k);
+ if(a==='model'){go('model');return refreshModel()}
+ if(a==='workflow')return go('workflow');
+ if(a==='eval'){go('eval');return evaluationList()}
+ if(a==='evaluation-open')return evaluationOpen(k);
+ if(a==='evaluation-trace')return evaluationTrace(k);
+ if(a==='evaluation-export')return evaluationExport();
+ if(a==='write-home'){go('write-preflight');return writeAction('plans')}
+ if(a==='write-open'){writeUI.selected=k;render();return}
+ if(a==='write-approve'||a==='write-reconcile')return writeDecision(a.slice(6),k);
+ if(a==='review-home')return updateReview('home');
+ if(a==='review-item')return updateReview('item',k);
+ if(a==='review-approve'||a==='review-reconcile'){
+  const last=reviewUI.item.versions.at(-1);
+  return updateReview('decide',k,{id:k,version:last.version,decision:a==='review-approve'?'approve':'reconcile',mode:'demo'})
+ }
+ if(a==='workflow-open'){go('workflow');orchestrator.busy=true;return workflowPoll(k,++orchestrator.watch)}
+ if(a==='workflow-resume')return workflowAction('resume',{id:k});
+ if(a==='context-ref')return showReference(k);
+ if(['context-template','context-import','context-status'].includes(a))return contextAction(a.slice('context-'.length));
+ if(a==='workflow-submit')return workflowSubmit(k);
+ if(a==='workflow-load-report'){go('data');loadReportSample();return tell('已载入同一份样例，校验并确认导入后可回编排页提交。')}
+ if(a==='model-refresh')return refreshModel();
+ if(a==='model-test'||a==='model-diagnose')return requestModel(a==='model-test'?'test':'diagnose');
+ if(nav.some(([x])=>x===a)||['task','ad','assets','asset','alert','order-detail','audit','matrix','run','knowledge','eval','experiments','exp'].includes(a))return go(a,k);
+ if(a==='case')return loadCase(k);
+ const forms={'task-new':'task-form','task-edit':'task-form','ad-new':'ad-form','ad-edit':'ad-form','asset-new':'asset-form','asset-edit':'asset-form','exp-new':'exp-form'};
+ if(forms[a])return go(forms[a],k);
+ if(a==='import-only'){go('data');return [...view.querySelectorAll('h2')].find(x=>x.textContent==='报表导入')?.scrollIntoView()}
+ if(a==='rules'||a==='rule'){rulePreview=null;go('data',k);return [...view.querySelectorAll('h2')].find(x=>x.textContent==='告警规则')?.scrollIntoView()}
+ if(a==='sample-report'||a==='sample-conflict'){loadReportSample(a==='sample-conflict');return tell('样例已加载，请校验后确认。')}
+ if(a==='sample-business'){loadBusinessSample();return tell('订单与 CRM 样例已加载。')}
+ if(a==='template')return downloadCSV('AdPilot-'+importType+'-Template.csv',[Object.values(fields[importType])]);
+ if(a==='download-error')return downloadCSV('AdPilot-Import-Errors.csv',state.imports[Number(k)].errors);
+ if(a==='diagnose')return createDiagnosis(k);
+ if(a==='publish')return submitOrder(k,'publish',null,'草稿提交模拟发布。');
+ if(a==='exp-stop'||a==='exp-pass'){
+  const x=expBy(k),n=Math.max(x.min,300),base=16,treatmentOrders=a==='exp-stop'?Math.max(0,Math.ceil(base*x.guard/100)-1):Math.max(15,Math.ceil(base*x.guard/100)),improvement=Math.max(20,x.goal);
+  return saveExperimentResult(x,{days:x.days,control:{spend:n*5,clicks:n,orders:base},treatment:{spend:Math.round(n*5*(1-improvement/100)*100)/100,clicks:n,orders:treatmentOrders}})
+ }
+ const o=orderBy(k);if(!o||!role())return;
+ if(a==='execute'||a==='timeout')return execute(o,a);
+ if(a==='reconcile')return reconcile(o);
+ if(a==='drift'&&current(o).state==='approved'){const ad=state.objects[current(o).target];ad.budget+=25;trail(o,'模拟外部变更','平台当前预算已变化。');save();render();tell('平台前值变化，执行前将重新核验。','warn')}
+});
+document.addEventListener('change',async e=>{
+ const el=e.target;
+ if(el.form?.dataset.form==='write-draft'){
+  const oldMode=writeUI.mode,oldPlatform=writeUI.platform;
+  readWriteForm(el.form);
+  if(writeUI.mode==='live'&&(oldMode!==writeUI.mode||oldPlatform!==writeUI.platform))writeUI.accountId=writeUI.objectId='';
+  if(['mode','platform','action'].includes(el.name))render();
+  return;
+ }
+ if(el.form?.dataset.form==='report-sync'){
+  const ui=reportSync;
+  if(el.name==='issue')ui.issue=el.checked;
+  if(['id','mode','start','end'].includes(el.name)){
+   ui.start=el.form.elements.start.value;ui.end=el.form.elements.end.value;
+   ui[el.name]=el.value;ui.error='';ui.data=null;return refreshSync()
+  }
+  return
+ }
+ if(el.id==='ads-mode'){adsUI.mode=el.value;render();return}
+ if(el.form?.dataset.form==='evaluation-start'&&(el.name==='axis'||el.name==='mode')){
+  evaluationState.axis=el.form.elements.axis.value;evaluationState.mode=el.form.elements.mode.value;
+  evaluationState.left={model:el.form.elements.leftModel.value,prompt:el.form.elements.leftPrompt.value};
+  if(evaluationState.mode==='sample'&&evaluationState.axis!=='single'){
+   if(el.name==='axis')evaluationState.mode='mock';else evaluationState.axis='single';
+  }
+  render();return
+ }
+ if(el.id==='review-role'){reviewUI.actor=el.value;render();return}
+ if(el.id==='context-file'&&el.files[0]){
+  try{
+   const file=el.files[0];if(file.size>131072)throw Error('请选择 128 KB 以内的 JSON。');
+   const data=JSON.parse(await file.text()), docs=Array.isArray(data)?data:data?.documents;
+   if(!Array.isArray(docs))throw Error('资料包须是 JSON 数组，或包含 documents 数组。');
+   contextUI.pending=docs;contextUI.message='请确认导入。';
+  }catch(err){contextUI.pending=null;contextUI.message=err.message}
+  if(page==='workflow')refreshWorkflowView();return
+ }
+ if(el.name==='scenario'&&el.form?.dataset.form==='workflow-start'){
+  orchestrator.scenario=el.value;$('workflow-scope').hidden=el.value!=='workspace';return
+ }
+ if(el.id==='workflow-history'&&el.value){orchestrator.busy=true;return workflowPoll(el.value,++orchestrator.watch)}
+ if(el===roleSelect){state.role=el.value==='manager'?'manager':'operator';save();render();return}
+ if(el===caseSelect)return loadCase(el.value);
+ if(el.id==='data-platform')dataPlatform=el.value;
+ else if(el.id==='data-start')dataStart=el.value;
+ else if(el.id==='data-end')dataEnd=el.value;
+ else if(el.id==='strict')state.strict=el.checked;
+ else if(el.id==='persona')state.persona=el.value;
+ else if(el.id==='import-type'){importType=el.value;upload=null;pendingImport=null}
+ else if(el.name==='platform'&&el.form?.dataset.form==='ad'){el.form.elements.account.value=objects[el.value].account;return}
+ else if(el.id==='file-input'&&el.files[0]){
+  const file=el.files[0],type=importType;
+  try{
+   if(file.size>10*1024*1024)throw Error('请选择 10 MB 以内的样例文件。');
+   const rows=/\.xlsx$/i.test(file.name)?await parseXLSX(await file.arrayBuffer(),type):/\.csv$/i.test(file.name)?parseCSV(await file.text()):null;
+   if(!rows)throw Error('请选择 CSV 或 XLSX。');
+   if(page!=='data'||type!==importType)return;
+   loadRows(rows,file.name,type);tell('报表已读取，请校验字段映射。')
+  }catch(error){tell(error.message,'warn')}return
+ }else return;
+ save();render()
+});
+document.addEventListener('submit',e=>{
+ const f=e.target,kind=f.dataset.form;if(!kind)return;e.preventDefault();
+ const intent=e.submitter?.value,d=new FormData(f),val=k=>String(d.get(k)||'').trim(),key=f.dataset.id;
+ if(kind==='write-draft'){
+  const spec=readWriteForm(f);
+  if(spec.action==='budget'){
+   for(const [key,fieldName] of [['targetCents','target'],['maxDeltaCents','delta'],['maxDailyCents','limit']]){
+    const v=val(fieldName);
+    if(!/^\d+(?:\.\d{1,2})?$/.test(v)){writeUI.message='请输入最多两位小数的金额。';render();return}
+    spec[key]=cents(Number(v));
+   }
+  }
+  return writeAction('draft',spec)
+ }
+ if(kind==='write-execute')return writeDecision('execute',key,val('scenario'));
+ if(kind==='report-sync'){
+  reportSync.start=val('start');reportSync.end=val('end');return triggerSync()
+ }
+ if(kind==='ads-select')return adsAction('select',key,{account:val('account')});
+ if(kind==='ads-demo')return adsAction('demo',key,{scenario:val('scenario')});
+ if(kind==='evaluation-start')return evaluationStart(f);
+ if(kind==='review-execution'){
+  const version=reviewUI.item.versions.at(-1).version;
+  return updateReview('decide',key,{id:key,version,decision:'execute',mode:'demo',scenario:val('scenario')})
+ }
+ if(kind==='review-revise'){
+  const current=reviewUI.item.versions.at(-1);
+  const targetValue=current.proposal.action==='budget'?Number(val('targetValue')):current.proposal.targetValue;
+  return updateReview('revise',key,{id:key,version:current.version,targetValue,reason:val('reason')})
+ }
+ if(kind==='workflow-start'){
+  orchestrator.scenario=val('scenario');orchestrator.mode=val('mode');
+  const payload={scenario:orchestrator.scenario,mode:orchestrator.mode};
+  if(payload.scenario==='workspace'){
+   if(payload.mode==='live')return tell('本地资料包请使用本地策略。','warn');
+   contextUI.scope=Object.fromEntries(scopeFields.map(([k])=>[k,val(k)]));contextUI.asOf=val('asOf');
+   Object.assign(payload,{scope:contextUI.scope,asOf:contextUI.asOf});
+  }
+  return workflowAction('start',payload)
+ }
+ if(kind==='task')return storeTask(f,intent);
+ if(kind==='task-review'){const t=taskBy(key),note=val('note');if(t&&note){t.review=note;save();render();tell('复盘已保存。')}return}
+ if(kind==='ad')return saveAd(f);
+ if(kind==='asset')return storeAsset(f);
+ if(kind==='asset-review')return assetDecision(f,intent);
+ if(kind==='mapping'){
+  const map=Object.fromEntries(Object.keys(fields[upload.type]).map(k=>[k,Number(d.get(k))]));
+  if(required[upload.type].some(k=>map[k]<0))return tell('请映射必填字段。','warn');
+  const picked=Object.values(map).filter(i=>i>=0);if(new Set(picked).size!==picked.length)return tell('同一列不可映射多个字段。','warn');
+  upload.map=map;pendingImport=classifyUpload();render();tell('请核对有效、重复、冲突与失败行。');return
+ }
+ if(kind==='import-confirm')return importConfirm(d.getAll('replace').map(Number));
+ if(kind==='rule'){
+  const r=state.rules.find(x=>x.id===key),limit=Number(val('limit')),days=Number(val('days')),min=Number(val('min'));
+  if(!r||!(limit>0)||!Number.isInteger(days)||days<1||days>14||!Number.isInteger(min)||min<1)return tell('规则的阈值、天数或样本量无效。','warn');
+  rulePreview={...r,limit,days,min};if(intent==='save'){Object.assign(r,rulePreview);save()}render();tell(intent==='save'?'规则已保存。':'样例试算已完成。');return
+ }
+ if(kind==='order')return submitOrder(key,val('action'),Number(val('amount')),val('reason'));
+ if(kind==='run-order'){const r=runBy(key);if(r&&!r.order)return submitOrder(r.target,'budget',Number(val('amount')),val('reason'),null,r.id);return}
+ if(kind==='approve')return decide(f,intent);
+ if(kind==='revise'){const o=orderBy(key),v=o&&current(o);if(o)return submitOrder(v.target,v.action,Number(val('amount')),val('reason'),o,v.run);return}
+ if(kind==='experiment')return saveExperiment(f);
+ if(kind==='exp-review'){
+  const group=p=>Object.fromEntries(['spend','clicks','orders'].map(k=>[k,val(p+'-'+k)===''?NaN:Number(val(p+'-'+k))]));
+  const x=expBy(key);if(x)return saveExperimentResult(x,{days:Number(val('days')),control:group('control'),treatment:group('treatment')})
+ }
+});
+const adsCallbackQuery=new URLSearchParams(window.location.search);
+if(['ocean','spotlight'].includes(adsCallbackQuery.get('ads'))){
+ const result=adsCallbackQuery.get('result');
+ adsUI.mode='live';
+ adsUI.message=result==='authorized'?'授权已返回，请选择账户并检查权限。':adsText(result);
+ window.history.replaceState(null,'',window.location.pathname);
+ go('connections');
+ adsAction('refresh');
+}
+render();$('app').hidden=false;$('app-nav').hidden=false;$('static').hidden=true;$('static-nav').hidden=true;
+</script></body></html>

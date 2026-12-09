@@ -1,0 +1,199 @@
+{
+  "scope": {
+    "enterprise": "户外装备样例企业",
+    "task": "户外装备种草增长",
+    "platform": "小红书聚光",
+    "account": "聚光样例账户",
+    "object": "户外装备种草"
+  },
+  "asOf": "2026-12-09",
+  "documents": [
+    {
+      "id": "report-cpc",
+      "kind": "report",
+      "title": "聚光种草日报",
+      "version": "v1",
+      "scope": {
+        "enterprise": "户外装备样例企业",
+        "task": "户外装备种草增长",
+        "platform": "小红书聚光",
+        "account": "聚光样例账户",
+        "object": "户外装备种草"
+      },
+      "source": "AdPilot 内置样例",
+      "updatedAt": "2026-12-08",
+      "validFrom": "2026-12-01",
+      "validThrough": null,
+      "data": {
+        "rows": [
+          {
+            "id": "red-1207",
+            "date": "2026-12-07",
+            "spend": 600,
+            "clicks": 125,
+            "orders": 10
+          },
+          {
+            "id": "red-1208",
+            "date": "2026-12-08",
+            "spend": 660,
+            "clicks": 125,
+            "orders": 5
+          }
+        ],
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "task-policy",
+      "kind": "business",
+      "title": "种草任务目标与预算基线",
+      "version": "v1",
+      "scope": {
+        "enterprise": "户外装备样例企业",
+        "task": "户外装备种草增长",
+        "platform": "小红书聚光",
+        "account": "聚光样例账户",
+        "object": "户外装备种草"
+      },
+      "source": "AdPilot 内置样例",
+      "updatedAt": "2026-12-08",
+      "validFrom": "2026-12-01",
+      "validThrough": null,
+      "data": {
+        "currency": "CNY",
+        "current": 500,
+        "other": 600,
+        "threshold": 4,
+        "dates": [
+          "2026-12-07",
+          "2026-12-08"
+        ],
+        "audience": null,
+        "creative": null,
+        "brand": "优先说明样例数据、验证周期和投放风险"
+      }
+    },
+    {
+      "id": "platform-cap",
+      "kind": "rule",
+      "title": "聚光任务日预算上限",
+      "version": "v2",
+      "scope": {
+        "enterprise": "户外装备样例企业",
+        "platform": "小红书聚光",
+        "account": "聚光样例账户"
+      },
+      "source": "AdPilot 内置样例",
+      "updatedAt": "2026-12-08",
+      "validFrom": "2026-12-01",
+      "validThrough": null,
+      "data": {
+        "authority": "platform",
+        "axis": "task_daily",
+        "bound": "max",
+        "amount": 1500,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "enterprise-cap",
+      "kind": "rule",
+      "title": "企业任务日预算上限",
+      "version": "v2",
+      "scope": {
+        "enterprise": "户外装备样例企业",
+        "task": "户外装备种草增长"
+      },
+      "source": "AdPilot 内置样例",
+      "updatedAt": "2026-12-08",
+      "validFrom": "2026-12-01",
+      "validThrough": null,
+      "data": {
+        "authority": "enterprise",
+        "axis": "task_daily",
+        "bound": "max",
+        "amount": 1200,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "enterprise-cap",
+      "kind": "rule",
+      "title": "上期企业日预算限制",
+      "version": "v1",
+      "scope": {
+        "enterprise": "户外装备样例企业",
+        "task": "户外装备种草增长"
+      },
+      "source": "AdPilot 内置样例",
+      "updatedAt": "2026-11-01",
+      "validFrom": "2026-11-01",
+      "validThrough": "2026-11-30",
+      "data": {
+        "authority": "enterprise",
+        "axis": "task_daily",
+        "bound": "max",
+        "amount": 900,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "test-playbook",
+      "kind": "practice",
+      "title": "预算变动观察方法",
+      "version": "v1",
+      "scope": {
+        "enterprise": "户外装备样例企业"
+      },
+      "source": "AdPilot 内置样例",
+      "updatedAt": "2026-12-08",
+      "validFrom": "2026-12-01",
+      "validThrough": null,
+      "data": {
+        "subtype": "skill",
+        "text": "固定定向和素材，观察两个完整日报日的 CPC 与订单量。"
+      }
+    },
+    {
+      "id": "recap-1205",
+      "kind": "practice",
+      "title": "投放复盘",
+      "version": "v1",
+      "scope": {
+        "enterprise": "户外装备样例企业",
+        "task": "户外装备种草增长"
+      },
+      "source": "AdPilot 内置样例",
+      "updatedAt": "2026-12-08",
+      "validFrom": "2026-12-01",
+      "validThrough": null,
+      "data": {
+        "subtype": "retrospective",
+        "text": "流量结构变化只能作假设，需查看版位与素材拆分后验证。"
+      }
+    },
+    {
+      "id": "other-account",
+      "kind": "rule",
+      "title": "其他账户专用上限",
+      "version": "v1",
+      "scope": {
+        "enterprise": "户外装备样例企业",
+        "platform": "小红书聚光",
+        "account": "其他样例账户"
+      },
+      "source": "AdPilot 内置样例",
+      "updatedAt": "2026-12-08",
+      "validFrom": "2026-12-01",
+      "validThrough": null,
+      "data": {
+        "authority": "platform",
+        "axis": "task_daily",
+        "bound": "max",
+        "amount": 300,
+        "currency": "CNY"
+      }
+    }
+  ]
+}
